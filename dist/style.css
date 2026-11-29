@@ -408,7 +408,7 @@ main, .masthead, footer { max-width: 1380px; }
   background: url("assets/stickers/train.webp") center / contain no-repeat;
   transform: rotate(-5deg);
 }
-.sticker-twosome { --sticker: url("assets/stickers/line-dogs.webp"); width: clamp(72px, 9vw, 134px); transform: rotate(-5deg); }
+.sticker-twosome { --sticker: url("assets/stickers/line-dogs.webp?v=ink-pups"); width: clamp(72px, 9vw, 134px); transform: rotate(-5deg); }
 .birthday-keepsake { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 1.8vw, 22px); margin: 36px auto 15px; }
 .birthday-keepsake .birthday-date { margin: 0; }
 .sticker-cake { --sticker: url("assets/stickers/cake.webp"); width: clamp(66px, 9vw, 118px); transform: rotate(7deg); }
@@ -462,7 +462,7 @@ main, .masthead, footer { max-width: 1380px; }
 
 #story-timeline { display: grid; gap: clamp(11px, 1.4vw, 19px); }
 .month-stories {
-  --sticker: url("assets/stickers/line-dogs.webp");
+  --sticker: url("assets/stickers/line-dogs.webp?v=ink-pups");
   --month-ink: #986524;
   margin: 0;
   border: 1px solid #ddcfb1;
@@ -685,7 +685,7 @@ main, .masthead, footer { max-width: 1380px; }
 .rewind-frame figcaption { padding:10px 2px 11px; font:clamp(14px,3.6vw,21px)/1.4 var(--display); color:#42554a; text-align:center; }
 .rewind-frame time { margin-right:9px; color:#8e6648; font:italic 1.04em Georgia,serif; }
 .first-hello > div { display:grid; align-content:center; justify-items:center; gap:14px; color:#425c49; background:repeating-linear-gradient(#faf4df 0 25px,#d9dfc8 25px 26px); font:clamp(25px,5vw,40px)/1.5 var(--display); }
-.first-hello > div span,.mail-dogs { background:url("assets/stickers/line-dogs.webp") center/contain no-repeat; }
+.first-hello > div span,.mail-dogs { background:url("assets/stickers/line-dogs.webp?v=ink-pups") center/contain no-repeat; }
 .first-hello > div span { width:76px; height:50px; }
 .opening-invitation { width:min(92%,410px); animation:post-arrives .45s ease-out both; }
 @keyframes post-arrives { from {opacity:0;transform:translateY(14px) rotate(-3deg)} to {opacity:1;transform:none} }
@@ -719,7 +719,7 @@ main, .masthead, footer { max-width: 1380px; }
 .cover-portrait { width: min(80%,164px); border-radius: 4px 4px 14px 4px; transform: rotate(-7deg); box-shadow: 4px 4px 0 #eedab7,7px 7px 0 #b5c9ad,9px 10px 12px #55433222; }
 .cover-portrait::after, .birthday-portraits::after {
   content:''; position:absolute; pointer-events:none; width:55px; aspect-ratio:1;
-  background: url("assets/stickers/white-dog-pajamas.webp") center / contain no-repeat;
+  background: url("assets/stickers/white-dog-pajamas.webp?v=ink-pups") center / contain no-repeat;
 }
 .cover-portrait::after { right:-22px; bottom:26px; transform: rotate(12deg); }
 .cover-portrait figcaption { font-size: clamp(12px,1.1vw,15px); }
@@ -728,12 +728,12 @@ main, .masthead, footer { max-width: 1380px; }
 .birthday-portraits .portrait-print:nth-child(2) { transform: rotate(7deg); margin: 20px 0 0 -4px; box-shadow: 3px 3px 0 #e8ceaa, 1px 7px 12px #594e3626; }
 .birthday-portraits::after { left: 42%; bottom: -11px; background-image: url("assets/stickers/heated-ski-gloves.webp"); }
 #august-hangzhou { --story-sticker: url("assets/stickers/game-pair.webp"); }
-#nba-and-cooking { --story-sticker: url("assets/stickers/dog-chef.webp"); }
+#nba-and-cooking { --story-sticker: url("assets/stickers/dog-chef.webp?v=ink-pups"); }
 #august-hangzhou.is-reading .event-writing::after,
 #nba-and-cooking.is-reading .story-panel::before { content:''; display:block; width:68px; height:55px; background:var(--story-sticker) center/contain no-repeat; }
 #august-hangzhou .album-track figure:has(img[src$="august-chef.webp"])::after {
   content:''; position:absolute; right:5px; bottom:4px; width:46px; height:50px;
-  pointer-events:none; background:url("assets/stickers/dog-chef.webp") center/contain no-repeat;
+  pointer-events:none; background:url("assets/stickers/dog-chef.webp?v=ink-pups") center/contain no-repeat;
 }
 @media(max-width:700px) {
   .cover-portrait { width:min(80%,107px); }
@@ -776,7 +776,7 @@ main, .masthead, footer { max-width: 1380px; }
   content:''; display:inline-block; width:58px; height:52px; vertical-align:middle; margin:0 4px;
   background:url("assets/stickers/heated-ski-gloves.webp") center/contain no-repeat;
 }
-#beijing-november .event-story p:last-child::after { background-image:url("assets/stickers/white-dog-pajamas.webp"); }
+#beijing-november .event-story p:last-child::after { background-image:url("assets/stickers/white-dog-pajamas.webp?v=ink-pups"); }
 
 .journal-location .journal-route { flex-basis:100%; color:#4b6659; padding-left:4px; font-size:13px; }
 

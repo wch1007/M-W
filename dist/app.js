@@ -205,7 +205,7 @@
       const sticker = make('img', 'story-dog-sticker');
       sticker.alt = '';
       sticker.loading = 'lazy';
-      sticker.src = new URL('assets/stickers/dogs-' + dogScenes[event.id] + '.webp', assetBase).href;
+      sticker.src = new URL('assets/stickers/dogs-' + dogScenes[event.id] + '.webp?v=ink-pups', assetBase).href;
       article.querySelector('.story-sheet-summary').prepend(sticker);
     }
     const photos = data.photos.filter(photo => photo.eventId === event.id);
