@@ -200,18 +200,24 @@
     const {article, body} = storyCard({
       ...event, className: 'story-entry ' + event.kind, date: event.startDate, label: labelDate(event)
     });
+    const photos = data.photos.filter(photo => photo.eventId === event.id);
+    const writing = make('div', 'event-writing');
     if (event.story?.length) {
       const story = make('div', 'event-story');
       for (const paragraph of event.story) story.append(make('p', '', paragraph));
-      body.append(story);
+      writing.append(story);
+    } else if (photos.length) {
+      writing.append(make('p', 'photo-note', event.description));
+      article.classList.add('caption-in-body');
     }
     if (event.letterQuotes?.length) {
       const excerpt = make('div', 'letter-excerpts');
       excerpt.append(make('h5', '', '蔓蔓的信 · 原话节选'));
       for (const line of event.letterQuotes) excerpt.append(make('blockquote', '', line));
-      body.append(excerpt);
+      writing.append(excerpt);
     }
-    const photos = data.photos.filter(photo => photo.eventId === event.id);
+    if (writing.childElementCount) body.append(writing);
+    if (photos.length) body.classList.add('illustrated-story');
     if (photos.length) body.append(photoAlbum(photos, event.title));
     body.append(calendarJump(event.startDate, event.title));
     return article;
@@ -235,7 +241,9 @@
     const events=data.events.filter(e=>e.startDate.startsWith(monthInfo.key)),snippets=memories.items.filter(m=>m.date.startsWith(monthInfo.key));
     const summary=make('summary','month-heading'),number=make('span','month-number',monthInfo.key.slice(5));
     const copy=make('span','month-summary-copy');copy.append(make('span','month-title',monthInfo.title),make('span','month-description',monthInfo.note),make('span','month-counts',`${events.length} 段相聚与纪念 · ${snippets.length} 则聊天小事`));
-    summary.append(number,copy,make('span','month-toggle','＋'));group.append(summary);
+    const sticker = make('span', 'month-sticker');
+    sticker.setAttribute('aria-hidden', 'true');
+    summary.append(number,copy,sticker,make('span','month-toggle','＋'));group.append(summary);
     const body = make('div', 'month-body');
     if (events.length) {
       const eventList = make('div', 'monthly-events');

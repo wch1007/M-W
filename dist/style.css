@@ -372,3 +372,172 @@ body {
   .story-sheet { transition: none; }
   .story-panel { animation: none; }
 }
+/* The book has a shared gutter; each month has its own inner paper edge. */
+@font-face {
+  font-family: "Scrapbook";
+  src: url("assets/fonts/scrapbook.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  --display: "Scrapbook", "Yuanti SC", "YouYuan", var(--sans);
+  --gutter: clamp(15px, 3.3vw, 52px);
+  --leaf-pad: clamp(12px, 2vw, 30px);
+}
+main, .masthead, footer { max-width: 1380px; }
+.chapter { padding-inline: var(--gutter); }
+.cover h1, .stories-heading h2, .birthday-section h2, .month-title, .story-sheet-title {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: .015em;
+}
+.keepsake, .month-sticker {
+  display: block;
+  background: var(--sticker) center / contain no-repeat;
+  aspect-ratio: 1;
+  pointer-events: none;
+  filter: drop-shadow(1px 3px 1px #614a3022);
+}
+.cover-dedication { display: flex; align-items: center; gap: clamp(12px, 2vw, 24px); }
+.calendar-heading > p { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 14px; }
+.calendar-heading > p::before {
+  content: "";
+  width: clamp(55px, 6vw, 82px);
+  aspect-ratio: 1;
+  background: url("assets/stickers/train.webp") center / contain no-repeat;
+  transform: rotate(-5deg);
+}
+.sticker-twosome { --sticker: url("assets/stickers/twosome.webp"); width: clamp(72px, 9vw, 134px); transform: rotate(-5deg); }
+.birthday-keepsake { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 1.8vw, 22px); margin: 36px auto 15px; }
+.birthday-keepsake .birthday-date { margin: 0; }
+.sticker-cake { --sticker: url("assets/stickers/cake.webp"); width: clamp(66px, 9vw, 118px); transform: rotate(7deg); }
+
+#story-timeline { display: grid; gap: clamp(11px, 1.4vw, 19px); }
+.month-stories {
+  --sticker: url("assets/stickers/twosome.webp");
+  --month-ink: #986524;
+  margin: 0;
+  border: 1px solid #ddcfb1;
+  border-radius: 8px 21px 16px 9px;
+  box-shadow: 2px 4px 0 #6f643314;
+}
+.month-stories:nth-child(3n + 2) { --month-ink: #99566b; }
+.month-stories:nth-child(3n + 3) { --month-ink: #537351; }
+#month-2026-06 { --sticker: url("assets/stickers/bouquet.webp"); }
+#month-2026-07 { --sticker: url("assets/stickers/camera.webp"); }
+#month-2026-08 { --sticker: url("assets/stickers/train.webp"); }
+#month-2026-09 { --sticker: url("assets/stickers/cards.webp"); }
+#month-2026-10 { --sticker: url("assets/stickers/plate.webp"); }
+#month-2026-11 { --sticker: url("assets/stickers/cards.webp"); }
+.month-heading {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: clamp(12px, 1.9vw, 27px);
+  padding: clamp(15px, 1.8vw, 24px) var(--leaf-pad);
+}
+.month-sticker { width: clamp(59px, 6.8vw, 94px); transform: rotate(5deg); }
+.month-stories:nth-child(even) .month-sticker { transform: rotate(-6deg); }
+.month-number {
+  display: grid;
+  place-content: center;
+  width: clamp(45px, 5vw, 68px);
+  height: clamp(45px, 5.2vw, 70px);
+  min-width: 0;
+  color: var(--month-ink);
+  font: 400 clamp(28px, 3.1vw, 44px)/1 var(--display);
+}
+.month-title { color: #365542; font-size: clamp(22px, 2.1vw, 31px); }
+.month-summary-copy { gap: 4px; }
+.month-description { font-size: 14px; }
+.month-toggle { background: #fffcf4; }
+.month-body { padding: 0 var(--leaf-pad) var(--leaf-pad); }
+.month-stories[open] > .month-heading { margin-bottom: 4px; }
+.collection-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 12px;
+  color: #5d6957;
+  font-weight: 600;
+}
+.collection-heading::after { content: ""; flex: 1; border-top: 1px dashed #8d94746e; }
+.monthly-events { margin-bottom: 0; }
+.monthly-events + .collection-heading { margin-top: 25px; }
+.monthly-events .story-sheet, .memory-grid .story-sheet {
+  padding: 0;
+  margin: 0 0 9px;
+  border-radius: 9px 13px 13px 9px;
+}
+.monthly-events .story-sheet:last-child, .memory-grid .story-sheet:last-child { margin-bottom: 0; }
+.memory-grid { display: block; }
+.story-trigger {
+  grid-template-columns: clamp(82px, 8.6vw, 122px) minmax(0,1fr) 32px;
+  padding: 15px clamp(14px, 1.8vw, 24px);
+  gap: clamp(10px, 1.4vw, 20px);
+}
+.story-sheet .story-heading { margin: 0; }
+.story-sheet .story-date { font: 400 18px/1.25 var(--display); padding: 0; }
+.story-sheet-title { font-size: clamp(22px, 1.9vw, 28px); }
+.story-teaser { font-size: 14px; line-height: 1.7; }
+.story-panel { margin: 0 clamp(14px, 1.8vw, 24px) 18px; padding-top: 16px; }
+.event-writing { min-width: 0; max-width: 46em; }
+.event-story p, .photo-note { font-size: 16px; line-height: 1.95; margin: 0 0 .85em; text-wrap: pretty; }
+.event-story p:last-child { margin-bottom: 0; }
+.caption-in-body.is-reading .story-teaser { display: none; }
+.story-panel .letter-excerpts { margin: 15px 0 0; padding: 14px 18px; }
+.story-panel .letter-excerpts blockquote { font-size: clamp(16px, 1.25vw, 19px); }
+.story-panel .event-album { margin: 4px 0 0; min-width: 0; }
+.story-panel .event-album:not(.is-carousel) { display: block; padding: 8px 0; }
+.story-panel .event-album figure:only-child { width: 100%; }
+.story-panel .event-album figure:only-child img { max-height: min(55svh, 485px); }
+.story-panel .album-track { padding: 9px 5px 12px; scroll-padding-inline: 5px; }
+.story-panel .album-track figure { flex-basis: 90%; }
+.story-panel .album-track img { height: clamp(200px, 38vw, 390px); max-height: 54svh; }
+.story-panel .album-controls { margin-bottom: 0; }
+.illustrated-story { display: grid; grid-template-columns: 1fr; gap: 13px; align-items: start; }
+.story-panel > .story-calendar-link { justify-self: start; }
+.is-reading .event-writing::after {
+  display: block;
+  background: var(--story-sticker) left center / contain no-repeat;
+  width: 74px; height: 68px;
+  margin: 13px 0 2px;
+  transform: rotate(-5deg);
+}
+#october-letter { --story-sticker: url("assets/stickers/letter.webp"); }
+#beijing-november { --story-sticker: url("assets/stickers/cards.webp"); }
+#chengdu { --story-sticker: url("assets/stickers/panda.webp"); }
+#jingdezhen { --story-sticker: url("assets/stickers/plate.webp"); }
+:is(#october-letter, #beijing-november, #chengdu, #jingdezhen).is-reading .event-writing::after { content: ""; }
+@media (min-width: 820px) {
+  .illustrated-story { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: clamp(24px, 3.2vw, 49px); }
+  .illustrated-story > .story-calendar-link { grid-column: 1 / -1; }
+  .memory-card.is-reading { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); align-items: start; }
+  .memory-card.is-reading .story-trigger { grid-template-columns: 1fr auto; }
+  .memory-card.is-reading .story-date { grid-column: 1; }
+  .memory-card.is-reading .story-sheet-summary { grid-column: 1; }
+  .memory-card.is-reading .story-indicator { grid-column: 2; grid-row: 1 / span 2; }
+  .memory-card.is-reading .story-panel { border: 0; border-left: 1px dashed #d7ceb3; margin: 18px 22px 18px 0; padding: 0 0 0 22px; }
+}
+@media (max-width: 700px) {
+  .stories-section .section-kicker { align-items: flex-start; }
+  .month-heading { grid-template-columns: 40px minmax(0,1fr) 38px 24px; gap: 8px; }
+  .month-number { width: 38px; height: 43px; font-size: 28px; }
+  .month-sticker { width: 42px; }
+  .month-toggle { width: 24px; height: 24px; font-size: 19px; }
+  .month-description { font-size: 13px; line-height: 1.55; }
+  .month-counts { font-size: 11px; }
+  .story-trigger { grid-template-columns: minmax(0,1fr) 26px; gap: 5px 7px; padding: 13px; }
+  .story-sheet .story-date { font-size: 15px; }
+  .story-sheet-title { font-size: 22px; }
+  .story-panel { margin: 0 13px 16px; }
+  .story-panel .album-track figure { flex-basis: 93%; }
+  .story-panel .album-track img { height: clamp(210px, 75vw, 340px); }
+  .illustrated-story .event-writing::after { float: right; width: 48px; height: 43px; margin: 0 4px 0 10px; }
+  .cover-dedication { gap: 9px; }
+  .cover-dedication p { font-size: 14px; }
+}
+@media (max-width: 380px) {
+  .month-heading { grid-template-columns: 37px minmax(0,1fr) 29px 22px; gap: 6px; }
+  .month-sticker { width: 32px; }
+}
