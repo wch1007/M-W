@@ -53,7 +53,8 @@ test('Routes end at the destination while the calendar remembers earlier reunion
     const d=day(md);
     assert.deepEqual([d.W.place,d.M.place,d.together],[w,m,together],md);
   }
-  assert.ok(day('09-06').M.tentative && day('09-24').W.tentative);
+  assert.ok(day('09-06').M.tentative);
+  assert.equal(day('09-24').W.tentative,false);
   assert.equal(day('10-25').M.route,'成都 → 新疆');
   for(const place of Object.values(atlas.places)){
     const [x,y]=atlas.project(place.lon,place.lat); assert.ok(x>=0 && x<=720 && y>=0 && y<=400);

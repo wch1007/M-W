@@ -60,6 +60,7 @@ window.MW_CONTENT = {
     },
     {id:'beijing-suit',startDate:'2026-08-28',endDate:'2026-08-30',title:'我来北京，定制西服',description:'这次换我来北京找你。和你一起挑西服的这个周末，也想好好收进衣柜里。',kind:'meeting',tag:'北京相聚'},
     {id:'xinjiang',startDate:'2026-09-09',endDate:'2026-09-09',title:'蔓蔓发配新疆',description:'这一次，把想念寄往新疆。',kind:'milestone',tag:'远方的你'},
+    {id:'friends-wedding',startDate:'2026-09-24',endDate:'2026-09-24',title:'回北京，参加朋友的婚礼',description:'今天我已经回到北京，去参加了朋友的婚礼。你还在新疆。明天等你回来，我们就能坐在一张桌上吃团圆饭了。',kind:'milestone',tag:'中秋前一天'},
     {id:'mid-autumn',startDate:'2026-09-25',endDate:'2026-09-26',title:'中秋共聚北京',description:'赏月、打麻将，第一次在家里吃团圆饭。',kind:'meeting',tag:'我们的团圆饭'},
     {
       id: 'september-recovery', startDate: '2026-09-27', endDate: '2026-09-27',

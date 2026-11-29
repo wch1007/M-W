@@ -63,7 +63,6 @@
     '09-07':'今天你到了首尔汝矣岛，我跟着你的消息逛韩国。',
     '09-08':'晚上等到你的那句“我到家啦”。',
     '09-11':'杭州下着雨，我惦记着飞盘，也惦记着在新疆的你。',
-    '09-24':'中秋前一天，我的位置暂记北京，你还在新疆。团圆饭留给明天。',
     '09-30':'你挤北京的早高峰，我在杭州读你的地铁见闻。',
     '10-08':'今天下午你从杭州回北京。你挑的小蛋糕，昨天我们还在一起分着吃。',
     '11-01':'你这趟新疆出差的最后一天。明天，两只小狗又回到北京和杭州。',
@@ -75,7 +74,7 @@
     const recordedYear = date.startsWith('2026-');
     const stay = recordedYear && stays[who].find(([start, end]) => start <= md && md <= end);
     const place = stay ? stay[2] : who === 'W' && date >= '2026-07-09' ? 'hangzhou' : 'beijing';
-    const tentative = recordedYear && ((who === 'W' && md === '09-24') || (who === 'M' && md === '09-06'));
+    const tentative = recordedYear && who === 'M' && md === '09-06';
     return {who, date, place, tentative, route: recordedYear ? routes[who][md] : undefined};
   }
   function dayLocations(date, events, today = chinaDay()) {
