@@ -55,6 +55,20 @@ test('Every city projects inside the local map',()=>{
     const [x,y]=atlas.project(place.lon,place.lat);assert.ok(x>=0&&x<=720&&y>=0&&y<=400);
   }
 });
+test('October stay skips the three days together in Chengdu',()=>{
+  const on = date => atlas.dayLocations(date, content.events);
+  assert.notEqual(on('2026-10-12').M.place, 'xinjiang');
+  for (const date of ['2026-10-13','2026-10-22','2026-10-26','2026-11-01']) {
+    assert.equal(on(date).M.place, 'xinjiang');
+    assert.equal(on(date).M.exact, true);
+    assert.equal(on(date).together, false);
+  }
+  for (const date of ['2026-10-23','2026-10-24','2026-10-25']) {
+    assert.equal(on(date).M.place, 'chengdu');
+    assert.equal(on(date).together, true);
+  }
+  assert.equal(on('2026-11-02').M.exact, false);
+});
 test('Root and canonical entry load all files locally, in the same order',()=>{
   const root=path.join(__dirname,'..');
   for(const entry of ['index.html','dist/index.html']){

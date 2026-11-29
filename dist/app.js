@@ -20,6 +20,62 @@
   const timeline=document.querySelector('#story-timeline');
   const make=(tag,className,text)=>{const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node;};
   const scrollBehavior=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+  let activeStory = null;
+  let readingFrame = 0;
+  let readingPosition = window.scrollY;
+  let manualClosePosition = null;
+
+  function updateStory(card, expanded) {
+    const button = card.querySelector('.story-trigger');
+    const body = card.querySelector('.story-panel');
+    if (!expanded && body.contains(document.activeElement)) button.focus({preventScroll: true});
+    button.setAttribute('aria-expanded', String(expanded));
+    card.querySelector('.story-indicator').textContent = expanded ? '−' : '+';
+    body.hidden = !expanded;
+    card.classList.toggle('is-reading', expanded);
+  }
+
+  function setActiveStory(nextStory, anchor = nextStory, manual = false) {
+    if (nextStory === activeStory) return;
+    const before = anchor?.getBoundingClientRect().top;
+    if (activeStory) updateStory(activeStory, false);
+    activeStory = nextStory;
+    if (activeStory) updateStory(activeStory, true);
+    if (anchor && Number.isFinite(before)) {
+      const move = anchor.getBoundingClientRect().top - before;
+      // Collapsing a story above the reader must keep the newly reached title in place.
+      if (Math.abs(move) > 1) window.scrollBy({top: move, behavior: 'instant'});
+    }
+    readingPosition = window.scrollY;
+    manualClosePosition = manual ? readingPosition : null;
+  }
+
+  function followReadingPosition() {
+    readingFrame = 0;
+    const scrollY = window.scrollY;
+    if (manualClosePosition !== null && Math.abs(scrollY - manualClosePosition) < 12) return;
+    manualClosePosition = null;
+    const movingUp = scrollY < readingPosition;
+    readingPosition = scrollY;
+    const line = window.innerHeight * (movingUp ? 0.30 : 0.38);
+    const cards = timeline.querySelectorAll('.month-stories[open] .story-sheet');
+    let reached = null;
+    for (const card of cards) {
+      const bounds = card.getBoundingClientRect();
+      if (bounds.top > line) break;
+      if (bounds.bottom > line || bounds.bottom >= 0) reached = card;
+    }
+    if (reached) {
+      setActiveStory(reached);
+    } else if (activeStory && activeStory.getBoundingClientRect().bottom < 0) {
+      const footer = document.querySelector('#birthday');
+      setActiveStory(null, footer);
+    }
+  }
+
+  function scheduleStoryFollow() {
+    if (!readingFrame) readingFrame = requestAnimationFrame(followReadingPosition);
+  }
   function selectDate(key,scroll=false){
     if (key < data.firstDay || key > timelineEnd) return;
     const [nextYear, nextMonth] = key.split('-').map(Number);
@@ -48,42 +104,129 @@
     if (photo.height) image.height = photo.height;
     figure.append(image);
     if (photo.caption) figure.append(make('figcaption', '', photo.caption));
+    if (photo.zoom) {
+      const link = make('a', 'photo-enlarge', '查看信纸大图');
+      link.href = image.src;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.setAttribute('aria-label', '查看大图 · ' + photo.caption);
+      figure.append(link);
+    }
     return figure;
   }
+  function photoAlbum(photos, title) {
+    const album = make('div', 'event-album');
+    if (photos.length === 1) {
+      album.append(photoFigure(photos[0]));
+      return album;
+    }
+    album.classList.add('is-carousel');
+    const track = make('div', 'album-track');
+    track.tabIndex = 0;
+    track.setAttribute('role', 'region');
+    track.setAttribute('aria-label', title + '的照片，可横向滑动');
+    const frames = photos.map(photoFigure);
+    track.append(...frames);
+
+    const controls = make('div', 'album-controls');
+    const indicator = make('span', 'album-index');
+    const back = make('button', 'album-step', '‹');
+    const forward = make('button', 'album-step', '›');
+    back.type = forward.type = 'button';
+    back.setAttribute('aria-label', '上一张照片');
+    forward.setAttribute('aria-label', '下一张照片');
+    controls.append(back, indicator, forward);
+    album.append(track, controls);
+
+    let index = 0;
+    function updateControls() {
+      indicator.textContent = (index + 1) + ' / ' + frames.length;
+      back.disabled = index === 0;
+      forward.disabled = index === frames.length - 1;
+    }
+    function move(delta) {
+      index = Math.max(0, Math.min(frames.length - 1, index + delta));
+      track.scrollTo({left: frames[index].offsetLeft - frames[0].offsetLeft, behavior: scrollBehavior()});
+      updateControls();
+    }
+    track.addEventListener('scroll', () => {
+      const start = frames[0].offsetLeft;
+      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) {
+        index = frames.length - 1;
+      } else {
+        index = frames.reduce((best, frame, i) =>
+          Math.abs(frame.offsetLeft - start - track.scrollLeft) < Math.abs(frames[best].offsetLeft - start - track.scrollLeft) ? i : best, 0);
+      }
+      updateControls();
+    }, {passive: true});
+    back.addEventListener('click', () => move(-1));
+    forward.addEventListener('click', () => move(1));
+    track.addEventListener('keydown', event => {
+      if (event.target !== track || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      move(event.key === 'ArrowLeft' ? -1 : 1);
+    });
+    updateControls();
+    return album;
+  }
+
+  function storyCard({id, className, date, title, description, label, tag}) {
+    const article = make('article', className + ' story-sheet');
+    article.id = id;
+    const heading = make('h4', 'story-heading');
+    const button = make('button', 'story-trigger');
+    button.type = 'button';
+    button.setAttribute('aria-expanded', 'false');
+    button.setAttribute('aria-controls', id + '-body');
+    button.setAttribute('aria-labelledby', id + '-title');
+    const stamp = make('time', 'story-date', label);
+    stamp.dateTime = date;
+    const titleNode = make('span', 'story-sheet-title', title);
+    titleNode.id = id + '-title';
+    const summary = make('span', 'story-sheet-summary');
+    summary.append(make('span', 'story-tag', tag), titleNode, make('span', 'story-teaser', description));
+    const icon = make('span', 'story-indicator', '+');
+    icon.setAttribute('aria-hidden', 'true');
+    button.append(stamp, summary, icon);
+    heading.append(button);
+    const body = make('div', 'story-panel');
+    body.id = id + '-body';
+    body.hidden = true;
+    article.append(heading, body);
+    button.addEventListener('click', () => setActiveStory(activeStory === article ? null : article, article, true));
+    return {article, body};
+  }
   function eventCard(event){
-    const article=document.createElement('article');article.className=`story-entry ${event.kind}`;article.id=event.id;
-    const date=document.createElement('time');date.dateTime=event.startDate;date.textContent=labelDate(event);date.className='story-date';
-    const copy=document.createElement('div');copy.className='story-copy';
-    const tag=document.createElement('span');tag.className='story-tag';tag.textContent=event.tag;
-    const title=document.createElement('h4');title.textContent=event.title;
-    const description=document.createElement('p');description.textContent=event.description;
-    copy.append(tag, title, description);
+    const {article, body} = storyCard({
+      ...event, className: 'story-entry ' + event.kind, date: event.startDate, label: labelDate(event)
+    });
     if (event.story?.length) {
       const story = make('div', 'event-story');
       for (const paragraph of event.story) story.append(make('p', '', paragraph));
-      copy.append(story);
+      body.append(story);
+    }
+    if (event.letterQuotes?.length) {
+      const excerpt = make('div', 'letter-excerpts');
+      excerpt.append(make('h5', '', '蔓蔓的信 · 原话节选'));
+      for (const line of event.letterQuotes) excerpt.append(make('blockquote', '', line));
+      body.append(excerpt);
     }
     const photos = data.photos.filter(photo => photo.eventId === event.id);
-    if (photos.length) {
-      const album = make('div', 'event-album');
-      album.append(...photos.map(photoFigure));
-      copy.append(album);
-    }
-    copy.append(calendarJump(event.startDate, event.title));
-    article.append(date, copy);
+    if (photos.length) body.append(photoAlbum(photos, event.title));
+    body.append(calendarJump(event.startDate, event.title));
     return article;
   }
   function memoryCard(memory){
-    const article=make('article','memory-card');article.id=memory.id;
-    const top=make('div','memory-meta'),time=make('time','',shortDate(memory.date));time.dateTime=memory.date;top.append(time,make('span','','聊天原话节选'));
-    article.append(top,make('h4','',memory.title),make('p','memory-note',memory.note));
+    const {article, body} = storyCard({
+      ...memory, className: 'memory-card', label: shortDate(memory.date), description: memory.note, tag: '聊天原话节选'
+    });
     const quotes=make('div','dialogue');
     for(const line of memory.quotes){const bubble=make('blockquote',`bubble person-${line.who}`);bubble.append(make('span','speaker',`${line.who==='W'?'城昊 · W':'蔓蔓 · M'} · ${line.time}`),make('p','',line.text));quotes.append(bubble);}
-    article.append(quotes,calendarJump(memory.date,memory.title));
+    body.append(quotes,calendarJump(memory.date,memory.title));
     if (memory.relatedEvent) {
       const link = make('a', 'related-story', '读后来发生的故事');
       link.href = `#${memory.relatedEvent}`;
-      article.append(link);
+      body.append(link);
     }
     return article;
   }
@@ -106,11 +249,30 @@
     }
     group.append(body);
     timeline.append(group);
-    group.addEventListener('toggle',()=>{group.querySelector('.month-toggle').textContent=group.open?'−':'＋';updateExpandButton();});
+    group.addEventListener('toggle',()=>{
+      group.querySelector('.month-toggle').textContent=group.open?'−':'＋';
+      if (!group.open && activeStory && group.contains(activeStory)) setActiveStory(null);
+      updateExpandButton();
+      scheduleStoryFollow();
+    });
   });
   function updateExpandButton(){document.querySelector('#toggle-months').textContent=[...timeline.querySelectorAll('details')].every(d=>d.open)?'收起全部月份':'展开全部月份';}
   document.querySelector('#toggle-months').addEventListener('click',()=>{const groups=[...timeline.querySelectorAll('details')],open=!groups.every(d=>d.open);groups.forEach(d=>d.open=open);updateExpandButton();});
-  function revealHash(){let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}const target=document.getElementById(id);if(!target)return;const parent=target.closest('.month-stories');if(parent){parent.open=true;requestAnimationFrame(()=>target.scrollIntoView({behavior:scrollBehavior()}));}}
+  function revealHash(){
+    let id;
+    try {id=decodeURIComponent(location.hash.slice(1));} catch {return;}
+    const target=document.getElementById(id);
+    if (!target) return;
+    const month=target.closest('.month-stories');
+    if (!month) return;
+    month.open=true;
+    const card=target.closest('.story-sheet');
+    if (card) setActiveStory(card, null, true);
+    target.scrollIntoView({behavior:'instant',block:'start'});
+    readingPosition=manualClosePosition=window.scrollY;
+  }
+  window.addEventListener('scroll', scheduleStoryFollow, {passive:true});
+  window.addEventListener('resize', scheduleStoryFollow);
   window.addEventListener('hashchange',revealHash);
   document.addEventListener('click',event=>{const link=event.target.closest('a[href^="#"]');if(link&&link.hash===location.hash)revealHash();});
   revealHash();

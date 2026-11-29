@@ -8,7 +8,13 @@ window.MW_CONTENT = {
     {id:'nba-and-cooking',startDate:'2026-06-11',endDate:'2026-06-11',title:'在家，也有值得记住的一天',description:'载入史册的 NBA 观影，以及一起做饭。',kind:'meeting',tag:'在家的日常'},
     {id:'back-from-xinjiang',startDate:'2026-06-22',endDate:'2026-06-23',title:'新疆回来第一站',description:'6 月 22 日到 23 日，我们又相聚了。',kind:'meeting',tag:'再见面'},
     {id:'graduation',startDate:'2026-06-28',endDate:'2026-06-29',title:'你来到我的毕业典礼',description:'我的毕业时刻，也有你在。',kind:'meeting',tag:'毕业快乐'},
-    {id:'graduation-photos',startDate:'2026-07-03',endDate:'2026-07-03',title:'清华园内毕业拍照',description:'在清华园，留下毕业的回忆。',kind:'meeting',tag:'毕业留念'},
+    {id:'july-video-call',startDate:'2026-07-01',endDate:'2026-07-01',title:'视频里留下一帧',description:'七月的第一天，我们把视频通话的这一刻截了下来。',kind:'milestone',tag:'七月相册'},
+    {
+      id:'graduation-photos',startDate:'2026-07-03',endDate:'2026-07-03',
+      title:'清华园里的毕业合影',description:'穿上学位服，和你在清华园留了一组正式合影。',kind:'meeting',tag:'毕业留念',
+      story:['从大礼堂前的草坪，到栏杆边、台阶上。相机里多了一组正式的合照，也记住了那天我们站在一起的样子。']
+    },
+    {id:'july-camera',startDate:'2026-07-04',endDate:'2026-07-04',title:'相册里的一个近镜头',description:'翻到七月的照片，还留着这一张你的侧脸。',kind:'milestone',tag:'七月相册'},
     {id:'surprise-visit',startDate:'2026-07-07',endDate:'2026-07-07',title:'新都名苑突袭',description:'准备前往杭州，开始异地。',kind:'meeting',tag:'异地之前'},
     {id:'our-city',startDate:'2026-07-17',endDate:'2026-07-17',title:'你来到我们的城市',description:'杭州，迎来我们相聚的日子。',kind:'meeting',tag:'杭州相见'},
     {
@@ -44,7 +50,13 @@ window.MW_CONTENT = {
     {
       id: 'october-letter', startDate: '2026-10-02', endDate: '2026-10-02',
       title: '你送我的那封信', kind: 'milestone', tag: '一封手写信',
-      description: '10 月 2 日，收到了你送我的信。米白的封套上盖着蓝色火漆，我拆开它，里面是你一笔一笔写给我的话。'
+      description: '10 月 2 日，收到了你送我的信。米白的封套上盖着蓝色火漆，信的末尾还画着一块小蛋糕。',
+      letterQuotes: [
+        '因为我不想忘记，想要等我们老了还拿出来回味。',
+        '我很相信你，只是太多时候想要穿过屏幕拥抱。',
+        '可以慢慢积攒回忆，互相支撑，尊重、爱护，慢慢扎根。',
+        '好想这样热烈的喜欢你一辈子，在你身边赖着你～'
+      ]
     },
     {
       id: 'jingdezhen', startDate: '2026-10-05', endDate: '2026-10-06',
@@ -106,6 +118,18 @@ window.MW_CONTENT = {
     {date:'2026-12-20',title:'生日快乐，蔓蔓。',description:'把这一路的日常，送给今天的你。',chapter:'birthday'}
   ],
   photos: [
+    {"eventId":"graduation-photos","src":"photos/july-portrait-lawn.webp","width":1440,"height":960,"caption":"清华大礼堂前的正式合影"},
+    {"eventId":"graduation-photos","src":"photos/july-portrait-arch.webp","width":960,"height":1440,"caption":"穿着学位服，一起倚在栏边"},
+    {"eventId":"graduation-photos","src":"photos/july-portrait-rink.webp","width":1440,"height":960,"caption":"冰场边的合影"},
+    {"eventId":"graduation-photos","src":"photos/july-portrait-hall.webp","width":960,"height":1440,"caption":"清华大礼堂前的合影"},
+    {"eventId":"graduation-photos","src":"photos/july-portrait-stairs.webp","width":960,"height":1440,"caption":"台阶上的毕业合照"},
+    {"eventId":"graduation-photos","src":"photos/july-portrait-stone.webp","width":1440,"height":960,"caption":"在清华园地标前的合影"},
+    {"eventId":"graduation-photos","src":"photos/july-portrait-behind.webp","width":1080,"height":1440,"caption":"拍毕业照那天的幕后小记"},
+    {"eventId":"july-video-call","src":"photos/july-video-call.webp","width":664,"height":1440,"caption":"7 月 1 日，视频里截下的一帧"},
+    {"eventId":"july-camera","src":"photos/july-closeup.webp","width":1440,"height":1080,"caption":"7 月 4 日，留在相册里的一个近镜头"},
+    {"eventId":"august-hangzhou","src":"photos/august-first-together.webp","width":1080,"height":1440,"caption":"8 月 1 日，两个人都在杭州"},
+    {"eventId":"october-letter","src":"photos/october-letter-page-one.webp","width":1650,"height":2200,"caption":"展开的信纸 · 第一页","zoom":true},
+    {"eventId":"october-letter","src":"photos/october-letter-page-two.webp","width":1650,"height":2200,"caption":"展开的信纸 · 第二页","zoom":true},
     {eventId:'meet-dad',src:'photos/lingshan-july.webp',width:1080,height:1440,caption:'灵山幻境，带着小风扇也走出一身汗'},
     {eventId:'family-dinner',src:'photos/family-dinner-november.webp',width:1440,height:1080,caption:'11 月 22 日，和爸妈一起吃饭'},
     {eventId:'october-letter',src:'photos/october-letter-envelope.webp',width:675,height:1200,caption:'10 月 2 日，你送我的信，封口是一枚蓝色火漆'},

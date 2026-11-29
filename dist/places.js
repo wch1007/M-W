@@ -41,10 +41,20 @@
     ['2026-09-27','W','hangzhou','中午确认已到达杭州。'],
     ['2026-09-30','M','beijing','北京地铁早高峰。']
   ].map(([date,who,place,note])=>({date,who,place,note}));
+  const stays = [
+    {start:'2026-10-13',end:'2026-10-22',who:'M',place:'xinjiang',note:'蔓蔓在新疆。'},
+    {start:'2026-10-26',end:'2026-11-01',who:'M',place:'xinjiang',note:'成都回来后，蔓蔓继续在新疆。'}
+  ];
   const meetingPlaces={ 'first-date':'beijing',flowers:'beijing','first-movie':'beijing','nba-and-cooking':'beijing','back-from-xinjiang':'beijing',graduation:'beijing','graduation-photos':'beijing','surprise-visit':'beijing','our-city':'hangzhou','meet-dad':'hangzhou','hangzhou-again':'hangzhou','beijing-suit':'beijing','mid-autumn':'beijing'};
   function locate(who,date,events){
     if(date<'2026-05-18'||date>'2026-11-22')return null;
     const facts=observations.filter(o=>o.who===who&&o.date<=date);
+    for (const stay of stays) {
+      if (stay.who === who && stay.start <= date) {
+        const last = stay.end < date ? stay.end : date;
+        facts.push({date:last,who,place:stay.place,note:stay.note,stay:true});
+      }
+    }
     for(const e of events){const place=e.place||meetingPlaces[e.id];if(e.kind!=='meeting'||!place||e.startDate>date)continue;
       const last=e.endDate<date?e.endDate:date;
       facts.push({date:last,who,place,note:e.dayNotes?.[last]||e.description,meeting:true});
@@ -56,7 +66,7 @@
   function dayLocations(date, events) {
     const W = locate('W', date, events);
     const M = locate('M', date, events);
-    return {W, M, together: Boolean(W?.exact && M?.exact && W.place === M.place && !places[W.place].regional)};
+    return {W, M, together: Boolean(W?.exact && M?.exact && W.place === M.place && (!places[W.place].regional || (W.meeting && M.meeting)))};
   }
   window.MW_PLACES={places,observations,locate,dayLocations,project:(lon,lat)=>[(lon-72)/65*720,(54-lat)/36*400]};
 })();
