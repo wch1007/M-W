@@ -28,6 +28,19 @@
     const button=make('button','story-calendar-link','在日历和地图里看看 ↗');button.type='button';button.setAttribute('aria-label',`在日历和地图里查看${title}`);
     button.addEventListener('click',()=>selectDate(date,true));return button;
   }
+  function photoFigure(photo) {
+    const figure = document.createElement('figure');
+    const image = document.createElement('img');
+    image.src = new URL(photo.src, assetBase).href;
+    image.alt = photo.alt || photo.caption || '';
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    if (photo.width) image.width = photo.width;
+    if (photo.height) image.height = photo.height;
+    figure.append(image);
+    if (photo.caption) figure.append(make('figcaption', '', photo.caption));
+    return figure;
+  }
   function eventCard(event){
     const article=document.createElement('article');article.className=`story-entry ${event.kind}`;article.id=event.id;
     const date=document.createElement('time');date.dateTime=event.startDate;date.textContent=labelDate(event);date.className='story-date';
@@ -35,7 +48,21 @@
     const tag=document.createElement('span');tag.className='story-tag';tag.textContent=event.tag;
     const title=document.createElement('h4');title.textContent=event.title;
     const description=document.createElement('p');description.textContent=event.description;
-    copy.append(tag,title,description,calendarJump(event.startDate,event.title));article.append(date,copy);return article;
+    copy.append(tag, title, description);
+    if (event.story?.length) {
+      const story = make('div', 'event-story');
+      for (const paragraph of event.story) story.append(make('p', '', paragraph));
+      copy.append(story);
+    }
+    const photos = data.photos.filter(photo => photo.eventId === event.id);
+    if (photos.length) {
+      const album = make('div', 'event-album');
+      album.append(...photos.map(photoFigure));
+      copy.append(album);
+    }
+    copy.append(calendarJump(event.startDate, event.title));
+    article.append(date, copy);
+    return article;
   }
   function memoryCard(memory){
     const article=make('article','memory-card');article.id=memory.id;
@@ -43,7 +70,13 @@
     article.append(top,make('h4','',memory.title),make('p','memory-note',memory.note));
     const quotes=make('div','dialogue');
     for(const line of memory.quotes){const bubble=make('blockquote',`bubble person-${line.who}`);bubble.append(make('span','speaker',`${line.who==='W'?'城昊 · W':'蔓蔓 · M'} · ${line.time}`),make('p','',line.text));quotes.append(bubble);}
-    article.append(quotes,calendarJump(memory.date,memory.title));return article;
+    article.append(quotes,calendarJump(memory.date,memory.title));
+    if (memory.relatedEvent) {
+      const link = make('a', 'related-story', '读后来发生的故事');
+      link.href = `#${memory.relatedEvent}`;
+      article.append(link);
+    }
+    return article;
   }
   memories.months.forEach(monthInfo=>{
     const group=make('details','month-stories');group.id=`month-${monthInfo.key}`;
@@ -51,10 +84,19 @@
     const summary=make('summary','month-heading'),number=make('span','month-number',monthInfo.key.slice(5));
     const copy=make('span','month-summary-copy');copy.append(make('span','month-title',monthInfo.title),make('span','month-description',monthInfo.note),make('span','month-counts',`${events.length} 段相聚与纪念 · ${snippets.length} 则聊天小事`));
     summary.append(number,copy,make('span','month-toggle','＋'));group.append(summary);
-    const body=make('div','month-body'),eventList=make('div','monthly-events');eventList.append(make('h3','collection-heading','值得圈起来的日子'));
-    events.forEach(event=>eventList.append(eventCard(event)));
-    const snippetsList=make('div','memory-grid');snippets.forEach(memory=>snippetsList.append(memoryCard(memory)));
-    body.append(eventList,make('h3','collection-heading','藏在聊天里的小事'),snippetsList,make('p','month-end','这一页先收到这里。下次见面，再添几笔。'));group.append(body);timeline.append(group);
+    const body = make('div', 'month-body');
+    if (events.length) {
+      const eventList = make('div', 'monthly-events');
+      eventList.append(make('h3', 'collection-heading', '值得圈起来的日子'), ...events.map(eventCard));
+      body.append(eventList);
+    }
+    if (snippets.length) {
+      const snippetsList = make('div', 'memory-grid');
+      snippetsList.append(...snippets.map(memoryCard));
+      body.append(make('h3', 'collection-heading', '藏在聊天里的小事'), snippetsList);
+    }
+    group.append(body);
+    timeline.append(group);
     group.addEventListener('toggle',()=>{group.querySelector('.month-toggle').textContent=group.open?'−':'＋';updateExpandButton();});
   });
   function updateExpandButton(){document.querySelector('#toggle-months').textContent=[...timeline.querySelectorAll('details')].every(d=>d.open)?'收起全部月份':'展开全部月份';}
@@ -114,7 +156,7 @@
     const offset=(new Date(Date.UTC(year,month,1)).getUTCDay()+6)%7,length=new Date(Date.UTC(year,month+1,0)).getUTCDate();
     for(let i=0;i<offset;i++){const spacer=document.createElement('span');spacer.setAttribute('aria-hidden','true');days.append(spacer);}
     for(let day=1;day<=length;day++){
-      const key=dateKey(year,month,day),event=findEvent(key),item=event||findMilestone(key),button=document.createElement('button');button.type='button';button.textContent=day;button.dataset.date=key;
+      const key=dateKey(year,month,day),event=findEvent(key),item=event||findMilestone(key)||memories.items.find(memory=>memory.date===key),button=document.createElement('button');button.type='button';button.textContent=day;button.dataset.date=key;
       if(event?.kind==='meeting')button.classList.add('is-meeting');else if(item)button.classList.add('is-milestone');
       button.setAttribute('aria-label',`${year}年${month+1}月${day}日${event?.kind==='meeting'?', 相聚':''}${item?', '+item.title:''}`);button.addEventListener('click',()=>showDetails(key));days.append(button);
     }
@@ -126,5 +168,9 @@
     selected=findEvent(firstDay)?firstDay:data.events.find(event=>event.startDate.startsWith(prefix))?.startDate||data.milestones.find(item=>item.date.startsWith(prefix))?.date||firstDay;render();
   }
   previous.addEventListener('click',()=>changeMonth(-1));next.addEventListener('click',()=>changeMonth(1));render();
-  if(data.photos.length){const grid=document.querySelector('#photo-grid');data.photos.forEach(photo=>{const figure=document.createElement('figure'),img=document.createElement('img'),caption=document.createElement('figcaption');img.src=new URL(photo.src,assetBase).href;img.alt=photo.alt||photo.caption||'';img.loading='lazy';img.decoding='async';if(photo.width)img.width=photo.width;if(photo.height)img.height=photo.height;caption.textContent=photo.caption||'';figure.append(img,caption);grid.append(figure);});document.querySelector('#photos').hidden=false;}
+  const galleryPhotos = data.photos.filter(photo => !photo.eventId);
+  if (galleryPhotos.length) {
+    document.querySelector('#photo-grid').append(...galleryPhotos.map(photoFigure));
+    document.querySelector('#photos').hidden = false;
+  }
 })();

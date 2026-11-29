@@ -4,6 +4,8 @@
   const places={
     beijing:{name:'北京',lon:116.4,lat:39.9},
     hangzhou:{name:'杭州',lon:120.16,lat:30.27},
+    jingdezhen:{name:'景德镇',lon:117.18,lat:29.27},
+    chengdu:{name:'成都周边',lon:104.07,lat:30.67,regional:true},
     xinjiang:{name:'新疆',lon:84.5,lat:44,regional:true},
     korla:{name:'新疆 · 库尔勒',lon:86.17,lat:41.72},
     innerMongolia:{name:'内蒙古',lon:115.5,lat:43.5,regional:true},
@@ -41,11 +43,11 @@
   ].map(([date,who,place,note])=>({date,who,place,note}));
   const meetingPlaces={ 'first-date':'beijing',flowers:'beijing','first-movie':'beijing','nba-and-cooking':'beijing','back-from-xinjiang':'beijing',graduation:'beijing','graduation-photos':'beijing','surprise-visit':'beijing','our-city':'hangzhou','meet-dad':'hangzhou','hangzhou-again':'hangzhou','beijing-suit':'beijing','mid-autumn':'beijing'};
   function locate(who,date,events){
-    if(date<'2026-05-18'||date>'2026-09-30')return null;
+    if(date<'2026-05-18'||date>'2026-11-21')return null;
     const facts=observations.filter(o=>o.who===who&&o.date<=date);
-    for(const e of events){if(e.kind!=='meeting'||!meetingPlaces[e.id]||e.startDate>date)continue;
+    for(const e of events){const place=e.place||meetingPlaces[e.id];if(e.kind!=='meeting'||!place||e.startDate>date)continue;
       const last=e.endDate<date?e.endDate:date;
-      facts.push({date:last,who,place:meetingPlaces[e.id],note:`已确认相聚：${e.title}`,meeting:true});
+      facts.push({date:last,who,place,note:`已确认相聚：${e.title}`,meeting:true});
     }
     // A same-day arrival after a meeting takes precedence over that meeting's city.
     facts.sort((a,b)=>a.date.localeCompare(b.date)||Number(b.meeting||false)-Number(a.meeting||false));

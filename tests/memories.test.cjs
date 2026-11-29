@@ -6,15 +6,16 @@ const vm=require('node:vm');
 const context=vm.createContext({window:{}});
 for(const file of ['content.js','memories.js','places.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../dist',file),'utf8'),context);
 const {MW_CONTENT:content,MW_MEMORIES:memories,MW_PLACES:atlas}=context.window;
-test('Anthology has five months, 40 unique memories and 200 literal quotes',()=>{
-  assert.equal(memories.months.length,5);
-  assert.equal(memories.items.length,40);
-  assert.equal(new Set(memories.items.map(m=>m.id)).size,40);
-  assert.equal(memories.items.reduce((n,m)=>n+m.quotes.length,0),200);
+test('Anthology has seven months, 42 unique memories and 205 literal quotes',()=>{
+  assert.equal(memories.months.length,7);
+  assert.equal(memories.items.length,42);
+  assert.equal(new Set(memories.items.map(m=>m.id)).size,42);
+  assert.equal(memories.items.reduce((n,m)=>n+m.quotes.length,0),205);
   for(const memory of memories.items){
     assert.ok(memories.months.some(m=>memory.date.startsWith(m.key)));
     assert.ok(memory.quotes.every(q=>['W','M'].includes(q.who)&&q.text&&/^\d{2}:\d{2}$/.test(q.time)));
     assert.ok(!/(wxid_|aeskey|<msg|1[3-9]\d{9}|\d+号楼|\d+单元)/i.test(JSON.stringify(memory)));
+    if(memory.relatedEvent)assert.ok(content.events.some(event=>event.id===memory.relatedEvent));
   }
 });
 test('Original confirmed meetings remain intact and map to correct cities',()=>{
@@ -22,6 +23,10 @@ test('Original confirmed meetings remain intact and map to correct cities',()=>{
     assert.equal(atlas.locate(who,'2026-05-31',content.events).place,'beijing');
     assert.equal(atlas.locate(who,'2026-07-17',content.events).place,'hangzhou');
     assert.equal(atlas.locate(who,'2026-09-25',content.events).place,'beijing');
+    assert.equal(atlas.locate(who,'2026-10-06',content.events).place,'jingdezhen');
+    assert.equal(atlas.locate(who,'2026-10-07',content.events).place,'hangzhou');
+    assert.equal(atlas.locate(who,'2026-10-24',content.events).place,'chengdu');
+    assert.equal(atlas.locate(who,'2026-11-21',content.events).place,'beijing');
   }
 });
 test('Xinjiang coincidence is not a meeting; nine September shows actual arrival',()=>{

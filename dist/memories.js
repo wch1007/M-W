@@ -1,6 +1,6 @@
 // Selected, reviewed dialogue only. No complete chat archive.
 window.MW_MEMORIES = {
-  "through": "2026-09-30",
+  "through": "2026-10-04",
   "months": [
     {
       "key": "2026-05",
@@ -26,6 +26,16 @@ window.MW_MEMORIES = {
       "key": "2026-09",
       "title": "远一点，也想靠近你",
       "note": "新疆的出差、杭州的天气、北京的团圆，以及雨夜的一直在。"
+    },
+    {
+      "key": "2026-10",
+      "title": "从景德镇，到成都",
+      "note": "一对手绘小盘子，一块生日蛋糕，还有旅行里你一次次说的“没事”。"
+    },
+    {
+      "key": "2026-11",
+      "title": "一起吃上那顿石锅鱼",
+      "note": "八月说好的那顿饭，和一场全家都记得的麻将。"
     }
   ],
   "items": [
@@ -799,6 +809,35 @@ window.MW_MEMORIES = {
       ]
     },
     {
+      "id": "memory-stone-pot",
+      "date": "2026-08-05",
+      "title": "把这家店的名字记住",
+      "note": "你说我也会喜欢。三个多月后，我们终于一起去吃了。",
+      "relatedEvent": "beijing-november",
+      "quotes": [
+        {
+          "who": "M",
+          "time": "22:51",
+          "text": "你肯定也喜欢"
+        },
+        {
+          "who": "W",
+          "time": "22:51",
+          "text": "叫啥 我记住"
+        },
+        {
+          "who": "M",
+          "time": "22:52",
+          "text": "滇大池"
+        },
+        {
+          "who": "M",
+          "time": "22:52",
+          "text": "真的很好吃"
+        }
+      ]
+    },
+    {
       "id": "memory-24",
       "date": "2026-08-06",
       "title": "这顿夜宵算奖励吗",
@@ -1346,6 +1385,20 @@ window.MW_MEMORIES = {
           "who": "W",
           "text": "这还是9.30的北京地铁",
           "time": "09:49"
+        }
+      ]
+    },
+    {
+      "id": "memory-little-plates",
+      "date": "2026-10-04",
+      "title": "出发前，先约好了画盘子",
+      "note": "临行前你提起一对小盘子。到了景德镇，我们真的一起把它们画了出来。",
+      "relatedEvent": "jingdezhen",
+      "quotes": [
+        {
+          "who": "M",
+          "time": "20:03",
+          "text": "但我想我们一起去做一对小盘子"
         }
       ]
     }
