@@ -21,7 +21,16 @@
   const make=(tag,className,text)=>{const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node;};
   const scrollBehavior=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
   function selectDate(key,scroll=false){
-    selected=key;[year,month]=key.split('-').map(Number);month-=1;render();
+    if (key < data.firstDay || key > timelineEnd) return;
+    const [nextYear, nextMonth] = key.split('-').map(Number);
+    if (year === nextYear && month === nextMonth - 1) {
+      showDetails(key);
+    } else {
+      selected = key;
+      year = nextYear;
+      month = nextMonth - 1;
+      render();
+    }
     if(scroll){document.querySelector('#calendar').scrollIntoView({behavior:scrollBehavior()});days.querySelector(`[data-date="${selected}"]`)?.focus({preventScroll:true});}
   }
   function calendarJump(date,title){
@@ -108,48 +117,128 @@
   const findEvent=key=>data.events.find(event=>event.startDate<=key&&event.endDate>=key);
   const findMilestone=key=>data.milestones.find(item=>item.date===key);
   function showDetails(key){
-    selected=key;const [y,m,d]=key.split('-').map(Number),memory=memories.items.find(m=>m.date===key),item=findEvent(key)||findMilestone(key)||(memory?{id:memory.id,title:memory.title,description:memory.note}:null);
-    document.querySelector('#selected-date').textContent=`${y} 年 ${m} 月 ${d} 日`;
+    selected=key;const memory=memories.items.find(m=>m.date===key),event=findEvent(key),item=event||findMilestone(key)||(memory?{id:memory.id,title:memory.title,description:memory.note}:null);
+    document.querySelector('#selected-date').textContent=formatDay(key);
     document.querySelector('#selected-title').textContent=item?.title||'这一天，还没有记下故事。';
-    document.querySelector('#selected-description').textContent=item?.description||'空白的日子不代表没有相聚，回忆会慢慢补全。';
+    document.querySelector('#selected-description').textContent=event?.dayNotes?.[key]||item?.description||'这一天，留给以后补记。';
     const link=document.querySelector('#selected-link');link.hidden=!item;if(item)link.href=`#${item.id||item.chapter}`;
     days.querySelectorAll('button').forEach(button=>{const active=button.dataset.date===key;button.classList.toggle('is-selected',active);button.setAttribute('aria-pressed',String(active));});
-    renderMap(key);
+    renderMap(key, item, memory);
   }
   const places=window.MW_PLACES;
   document.querySelector('#map-land').setAttribute('href',new URL('assets/asia-land.svg',assetBase).href);
   const svg=(tag,attributes,text)=>{const node=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attributes))node.setAttribute(k,v);if(text)node.textContent=text;return node;};
   const cities=document.querySelector('#map-cities');
   for(const id of ['beijing','hangzhou','xinjiang']){const p=places.places[id],[x,y]=places.project(p.lon,p.lat);cities.append(svg('circle',{cx:x,cy:y,r:3,class:'city-dot'}),svg('text',{x:x+10,y:y-22,class:'city-label'},p.name));}
-  function renderMap(key){
-    document.querySelector('#location-date').value=key;document.querySelector('#map-day-label').textContent=key.replaceAll('-',' / ');
-    const panel=document.querySelector('#location-people'),markers=document.querySelector('#map-positions');panel.replaceChildren();markers.replaceChildren();
-    const facts=['W','M'].map(who=>places.locate(who,key,data.events));
-    const labelParts=[];
-    facts.forEach((fact,index)=>{
-      const who=index===0?'W':'M',name=index===0?'城昊':'蔓蔓',card=make('div',`location-person person-${who}${fact?.exact?'':' unconfirmed'}`);
-      card.append(make('span','location-name',`${who} / ${name}`));
-      if(!fact){card.append(make('strong','','位置待补充'),make('p','','这一天没有足够的聊天线索。'));labelParts.push(`${name}的位置未确认`);}
-      else {
-        const p=places.places[fact.place];
-        card.append(make('strong','',p.name),make('span','location-certainty',fact.exact?'当天线索':`最近记录 · ${shortDate(fact.date)}，当天未确认`),make('p','',fact.note));
-        if(p.regional)card.append(make('small','','地区位置为示意，不代表具体城市。'));
-        labelParts.push(`${name}：${p.name}，${fact.exact?'当天线索':fact.date+'的最近记录，当天未确认'}`);
-        const [baseX,y]=places.project(p.lon,p.lat),same=facts[0]?.place===facts[1]?.place,x=baseX+(same?(index===0?-17:17):0);
-        const marker=svg('g',{class:`map-person marker-${who}${fact.exact?'':' stale'}`});
-        marker.append(svg('circle',{cx:x,cy:y,r:15}),svg('text',{x,y:y+5,'text-anchor':'middle'},who),svg('title',{},labelParts.at(-1)));
-        if(!['beijing','hangzhou','xinjiang'].includes(fact.place))marker.append(svg('text',{x:x+21,y:y+(index===0?-12:22),class:'extra-city-label'},p.name));
-        markers.append(marker);
-      }
-      panel.append(card);
-    });
-    document.querySelector('#map-description').textContent=labelParts.join('；');
-    const meeting=findEvent(key)?.kind==='meeting';
-    document.querySelector('#map-status').textContent=meeting?'这一天有相聚记录。若当天返程，位置按较晚的线索显示。':facts.every(f=>f?.exact)?'各自的日常，也在同一页里。位置相近，不等于已经相见。':'没有消息的地方，先留一点空白；不把最近记录当作今天的位置。';
-    document.querySelectorAll('[data-map-date]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mapDate===key)));
+  const {daysBetween, shiftDay} = window.MW_DATES;
+  const [endYear, endMonth] = data.calendarEnd.split('-').map(Number);
+  const timelineEnd = new Date(Date.UTC(endYear, endMonth, 0)).toISOString().slice(0, 10);
+  const timelineRange = document.querySelector('#timeline-day');
+  const timelineBack = document.querySelector('#timeline-back');
+  const timelineForward = document.querySelector('#timeline-forward');
+  const timelineLength = daysBetween(data.firstDay, timelineEnd);
+  timelineRange.max = timelineLength;
+  const monthStrip = document.querySelector('.timeline-months');
+
+  function formatDay(date) {
+    const [y, m, d] = date.split('-').map(Number);
+    return `${y} 年 ${m} 月 ${d} 日`;
   }
-  document.querySelector('#location-date').addEventListener('change',event=>{const input=event.target;if(input.value&&input.checkValidity())selectDate(input.value);});
-  document.querySelectorAll('[data-map-date]').forEach(button=>button.addEventListener('click',()=>selectDate(button.dataset.mapDate)));
+
+  for (let m = Number(data.firstDay.slice(5, 7)); m <= Number(data.calendarEnd.slice(5)); m++) {
+    const month = `${data.firstDay.slice(0, 4)}-${pad(m)}`;
+    const date = month === data.firstDay.slice(0, 7) ? data.firstDay : `${month}-01`;
+    const button = make('button', '', `${m}月`);
+    button.type = 'button';
+    button.dataset.mapMonth = month;
+    button.addEventListener('click', () => selectDate(date));
+    monthStrip.append(button);
+  }
+
+  function mapMarker(label, placeId, exact, separation = 0) {
+    const place = places.places[placeId];
+    const [x, y] = places.project(place.lon, place.lat);
+    const group = svg('g', {class: `map-person marker-${label === 'M&W' ? 'both' : label}${exact ? '' : ' stale'}`, transform: `translate(${x + separation} ${y})`});
+    if (label === 'M&W') {
+      group.append(svg('rect', {x: -41, y: -20, width: 82, height: 40, rx: 18}));
+    } else {
+      group.append(svg('circle', {r: 19}));
+    }
+    group.append(svg('text', {y: 7, 'text-anchor': 'middle'}, label));
+    if (separation <= 0 && !['beijing', 'hangzhou', 'xinjiang'].includes(placeId)) {
+      const labelLeft = x > 580;
+      const labelOffset = label === 'M&W' ? 46 : 25;
+      group.append(svg('text', {x: labelLeft ? -labelOffset : labelOffset, y: -15, 'text-anchor': labelLeft ? 'end' : 'start', class: 'extra-city-label'}, place.name));
+    }
+    return group;
+  }
+
+  function locationCard(label, name, fact) {
+    const card = make('div', 'journal-location');
+    card.append(make('span', `journal-initial journal-${label === 'M&W' ? 'both' : label}`, label), make('span', 'journal-name', name));
+    if (!fact) {
+      card.append(make('strong', '', '待补记'));
+      return card;
+    }
+    card.append(make('strong', '', places.places[fact.place].name));
+    if (!fact.exact) card.append(make('small', '', `最近一笔 · ${shortDate(fact.date)}`));
+    return card;
+  }
+
+  function renderMap(key, item, memory) {
+    const offset = daysBetween(data.firstDay, key);
+    timelineRange.value = offset;
+    timelineRange.style.setProperty('--progress', `${offset * 100 / timelineLength}%`);
+    timelineRange.setAttribute('aria-valuetext', formatDay(key));
+    timelineBack.disabled = offset === 0;
+    timelineForward.disabled = offset === timelineLength;
+    for (const button of monthStrip.children) {
+      button.setAttribute('aria-pressed', String(button.dataset.mapMonth === key.slice(0, 7)));
+    }
+    document.querySelector('#location-date').value = key;
+    const label = document.querySelector('#map-day-label');
+    label.dateTime = key;
+    label.textContent = formatDay(key);
+
+    const panel = document.querySelector('#location-people');
+    const markers = document.querySelector('#map-positions');
+    const {W, M, together} = places.dayLocations(key, data.events);
+    const dayDescription = item?.dayNotes?.[key] || item?.description || memory?.note;
+    let notes = dayDescription ? [dayDescription] : [];
+    if (together) {
+      panel.replaceChildren(locationCard('M&W', '城昊和蔓蔓', W));
+      markers.replaceChildren(mapMarker('M&W', W.place, true));
+      if (!notes.length) notes = [...new Set([W.note, M.note])];
+    } else {
+      panel.replaceChildren(locationCard('W', '城昊', W), locationCard('M', '蔓蔓', M));
+      const plotted = [W, M].filter(Boolean);
+      if (W && M && W.place === M.place && W.exact !== M.exact) {
+        const current = W.exact ? W : M;
+        markers.replaceChildren(mapMarker(current.who, current.place, true));
+      } else {
+        const shareAnchor = W && M && W.place === M.place;
+        markers.replaceChildren(...plotted.map(fact => mapMarker(fact.who, fact.place, fact.exact, shareAnchor ? (fact.who === 'W' ? -22 : 22) : 0)));
+      }
+      if (!notes.length) notes = [W, M].filter(fact => fact?.exact).map(fact => `${fact.who === 'W' ? '城昊' : '蔓蔓'} · ${fact.note}`);
+    }
+    const status = document.querySelector('#map-status');
+    status.textContent = together ? '相聚 ♡' : W?.exact && M?.exact && W.place !== M.place ? '两地' : '';
+    status.hidden = !status.textContent;
+    document.querySelector('#map-journal').textContent = notes.join('\n') || '这一天，留给以后补记。';
+    document.querySelector('#map-description').textContent = together
+      ? `M&W 在${places.places[W.place].name}相聚`
+      : [W, M].map((fact, i) => `${i ? '蔓蔓' : '城昊'} · ${fact ? places.places[fact.place].name + (fact.exact ? '' : '（最近一笔）') : '待补记'}`).join('，');
+    const link = document.querySelector('#map-story-link');
+    link.hidden = !item;
+    if (item) link.href = `#${item.id || item.chapter}`;
+  }
+
+  timelineRange.addEventListener('input', () => selectDate(shiftDay(data.firstDay, Number(timelineRange.value))));
+  timelineBack.addEventListener('click', () => selectDate(shiftDay(selected, -1)));
+  timelineForward.addEventListener('click', () => selectDate(shiftDay(selected, 1)));
+  document.querySelector('#location-date').addEventListener('change', event => {
+    if (event.target.value && event.target.checkValidity()) selectDate(event.target.value);
+  });
   function render(){
     document.querySelector('#month-label').textContent=`${year} 年 ${month+1} 月`;
     previous.disabled=monthKey(year,month)<=data.calendarStart;next.disabled=monthKey(year,month)>=data.calendarEnd;days.replaceChildren();
@@ -158,6 +247,7 @@
     for(let day=1;day<=length;day++){
       const key=dateKey(year,month,day),event=findEvent(key),item=event||findMilestone(key)||memories.items.find(memory=>memory.date===key),button=document.createElement('button');button.type='button';button.textContent=day;button.dataset.date=key;
       if(event?.kind==='meeting')button.classList.add('is-meeting');else if(item)button.classList.add('is-milestone');
+      button.disabled = key < data.firstDay;
       button.setAttribute('aria-label',`${year}年${month+1}月${day}日${event?.kind==='meeting'?', 相聚':''}${item?', '+item.title:''}`);button.addEventListener('click',()=>showDetails(key));days.append(button);
     }
     showDetails(selected);

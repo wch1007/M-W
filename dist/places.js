@@ -18,7 +18,7 @@
     ['2026-06-12','W','xinjiang','赴新疆旅行，当晚报平安已落地。'],
     ['2026-06-14','M','beijing','聊天提到当天北京的天气。'],
     ['2026-06-15','W','xinjiang','新疆旅行，分享那拉提行程。'],
-    ['2026-06-17','W','xinjiang','当晚聊天确认两个人都在新疆；并未见面。'],
+    ['2026-06-17','W','xinjiang','我在新疆旅行，晚上聊起我们正好都在新疆。'],
     ['2026-06-17','M','korla','库尔勒出差，当天下午报平安已落地。'],
     ['2026-06-18','W','xinjiang','凌晨仍在新疆旅行。'],
     ['2026-06-18','M','korla','当天从新疆离开，落地后的城市未确认。'],
@@ -43,15 +43,20 @@
   ].map(([date,who,place,note])=>({date,who,place,note}));
   const meetingPlaces={ 'first-date':'beijing',flowers:'beijing','first-movie':'beijing','nba-and-cooking':'beijing','back-from-xinjiang':'beijing',graduation:'beijing','graduation-photos':'beijing','surprise-visit':'beijing','our-city':'hangzhou','meet-dad':'hangzhou','hangzhou-again':'hangzhou','beijing-suit':'beijing','mid-autumn':'beijing'};
   function locate(who,date,events){
-    if(date<'2026-05-18'||date>'2026-11-21')return null;
+    if(date<'2026-05-18'||date>'2026-11-22')return null;
     const facts=observations.filter(o=>o.who===who&&o.date<=date);
     for(const e of events){const place=e.place||meetingPlaces[e.id];if(e.kind!=='meeting'||!place||e.startDate>date)continue;
       const last=e.endDate<date?e.endDate:date;
-      facts.push({date:last,who,place,note:`已确认相聚：${e.title}`,meeting:true});
+      facts.push({date:last,who,place,note:e.dayNotes?.[last]||e.description,meeting:true});
     }
     // A same-day arrival after a meeting takes precedence over that meeting's city.
     facts.sort((a,b)=>a.date.localeCompare(b.date)||Number(b.meeting||false)-Number(a.meeting||false));
     const latest=facts.at(-1);return latest?{...latest,exact:latest.date===date}:null;
   }
-  window.MW_PLACES={places,observations,locate,project:(lon,lat)=>[(lon-72)/65*720,(54-lat)/36*400]};
+  function dayLocations(date, events) {
+    const W = locate('W', date, events);
+    const M = locate('M', date, events);
+    return {W, M, together: Boolean(W?.exact && M?.exact && W.place === M.place && !places[W.place].regional)};
+  }
+  window.MW_PLACES={places,observations,locate,dayLocations,project:(lon,lat)=>[(lon-72)/65*720,(54-lat)/36*400]};
 })();

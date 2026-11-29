@@ -34,8 +34,8 @@ window.MW_MEMORIES = {
     },
     {
       "key": "2026-11",
-      "title": "一起吃上那顿石锅鱼",
-      "note": "八月说好的那顿饭，和一场全家都记得的麻将。"
+      "title": "见面以后，围桌吃饭",
+      "note": "深夜见面，一场麻将，和爸妈一起吃的家常饭。"
     }
   ],
   "items": [
@@ -812,7 +812,7 @@ window.MW_MEMORIES = {
       "id": "memory-stone-pot",
       "date": "2026-08-05",
       "title": "把这家店的名字记住",
-      "note": "你说我也会喜欢。三个多月后，我们终于一起去吃了。",
+      "note": "你说我也会喜欢，我就把店名记下了。",
       "relatedEvent": "beijing-november",
       "quotes": [
         {

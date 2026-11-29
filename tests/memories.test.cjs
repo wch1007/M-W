@@ -36,6 +36,11 @@ test('Xinjiang coincidence is not a meeting; nine September shows actual arrival
   assert.equal(atlas.locate('M','2026-09-09',content.events).exact,true);
   assert.equal(atlas.locate('M','2026-09-09',content.events).place,'korla');
   assert.equal(atlas.locate('W','2026-09-09',content.events).exact,false);
+  assert.equal(atlas.dayLocations('2026-06-17',content.events).together,false);
+  assert.equal(atlas.dayLocations('2026-08-30',content.events).together,false);
+  assert.equal(atlas.dayLocations('2026-09-29',content.events).together,false);
+  assert.equal(atlas.dayLocations('2026-11-22',content.events).together,true);
+  assert.equal(atlas.dayLocations('2026-08-01',content.events).together,true);
 });
 test('Gaps and future dates never become invented current positions',()=>{
   assert.equal(atlas.locate('M','2026-05-18',content.events),null);

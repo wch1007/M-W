@@ -11,8 +11,27 @@ window.MW_CONTENT = {
     {id:'graduation-photos',startDate:'2026-07-03',endDate:'2026-07-03',title:'清华园内毕业拍照',description:'在清华园，留下毕业的回忆。',kind:'meeting',tag:'毕业留念'},
     {id:'surprise-visit',startDate:'2026-07-07',endDate:'2026-07-07',title:'新都名苑突袭',description:'准备前往杭州，开始异地。',kind:'meeting',tag:'异地之前'},
     {id:'our-city',startDate:'2026-07-17',endDate:'2026-07-17',title:'你来到我们的城市',description:'杭州，迎来我们相聚的日子。',kind:'meeting',tag:'杭州相见'},
-    {id:'meet-dad',startDate:'2026-07-18',endDate:'2026-07-18',title:'第一次见我爸',description:'群乐饭店，第一次见我爸。灵山幻境极限挑战，暴汗！',kind:'meeting',tag:'满满的一天'},
-    {id:'hangzhou-again',startDate:'2026-07-31',endDate:'2026-08-02',title:'你的第二次杭州行',description:'一起看蜘蛛侠，把七月的相聚延续到八月。',kind:'meeting',tag:'一起看蜘蛛侠'},
+    {
+      id: 'meet-dad', startDate: '2026-07-18', endDate: '2026-07-18',
+      title: '第一次见我爸，和灵山的一身汗', kind: 'meeting', tag: '杭州 · 一起冒险',
+      description: '在群乐饭店第一次见我爸，又一起去了灵山幻境。',
+      story: [
+        '那天在群乐饭店，你第一次见我爸。后来我们去灵山幻境挑战自己，走得一身汗。拍照的时候，你手里还拿着小风扇，一边比耶，我转头看你。现在翻到这张照片，还是会想起那天的热气和笑声。'
+      ]
+    },
+    {id:'hangzhou-again',startDate:'2026-07-31',endDate:'2026-07-31',title:'你的第二次杭州行',description:'七月最后一天，你又来杭州，我们一起迎来八月。',kind:'meeting',tag:'周末见'},
+    {
+      id: 'august-hangzhou', startDate: '2026-08-01', endDate: '2026-08-02',
+      title: '八月第一天，在杭州一起过', kind: 'meeting', tag: '杭州 · 两个人的周末', place: 'hangzhou',
+      description: '第二次杭州行，一起看了蜘蛛侠。周末的余兴，后来还在微信里聊。',
+      story: [
+        '8 月 1 日，我们在杭州一起过了八月的第一天。这个周末一起看了蜘蛛侠。第二天你坐上返程的车，我们还在微信里接着聊电影的剧情。你说“这两天杭州的天封神”，我也很喜欢这两天，尤其是有你在的那部分。'
+      ],
+      dayNotes: {
+        '2026-08-01': '八月的第一天，我们一起在杭州过周末。那趟杭州行还一起看了蜘蛛侠。',
+        '2026-08-02': '杭州周末的最后一天。你坐上返程的车，我们在微信里接着聊蜘蛛侠。'
+      }
+    },
     {id:'qixi',startDate:'2026-08-19',endDate:'2026-08-19',title:'七夕，我们互换礼物',description:'这次没有见面，就让礼物替我们靠近一点。',kind:'milestone',tag:'异地七夕'},
     {id:'beijing-suit',startDate:'2026-08-28',endDate:'2026-08-30',title:'我来北京，定制西服',description:'8 月 28 日到 30 日，我们在北京相聚。',kind:'meeting',tag:'北京相聚'},
     {id:'xinjiang',startDate:'2026-09-09',endDate:'2026-09-09',title:'蔓蔓发配新疆',description:'这一次，把想念寄往新疆。',kind:'milestone',tag:'远方的你'},
@@ -23,9 +42,18 @@ window.MW_CONTENT = {
       description: '爸爸陪我到了杭州。做鼻中隔和鼻骨手术的那几天，你隔着屏幕问我醒了没有，一直惦记着我。'
     },
     {
+      id: 'october-letter', startDate: '2026-10-02', endDate: '2026-10-02',
+      title: '你送我的那封信', kind: 'milestone', tag: '一封手写信',
+      description: '10 月 2 日，收到了你送我的信。米白的封套上盖着蓝色火漆，我拆开它，里面是你一笔一笔写给我的话。'
+    },
+    {
       id: 'jingdezhen', startDate: '2026-10-05', endDate: '2026-10-06',
       title: '景德镇，做一对小盘子', kind: 'meeting', tag: '一起旅行', place: 'jingdezhen',
       description: '戴着鼻子护具出门。喝奶茶、逛陶溪川，第二天坐下来一起画陶瓷。',
+      dayNotes: {
+        '2026-10-05': '到景德镇、喝奶茶、吃辣到涮水的小黄鱼，晚上逛陶溪川和糖王展。',
+        '2026-10-06': '一起画小盘子。夜里我发起烧，你一趟一趟起来照顾我。'
+      },
       story: [
         '10 月 5 日，我的鼻子还没好，戴着护具和你去了景德镇。那几天喝了好多杯奶茶。在八大度厨房，小黄鱼在水里涮了一遍又一遍，最后还是辣得吃不下。晚上我们喝了点小酒，那会儿我还在吃头孢，现在想起来还有点后怕。我们逛了陶溪川市集和糖王的展，还摔碎一个小玻璃戒指，赔了四十块。',
         '那晚回来已经有点发烧。第二天我们还是去了陶瓷工作室，把出发前说好的一对小盘子画了出来。后来烧到了 39 度，出了一身又一身汗，你一夜起来了很多次。最慌的时候，我从噩梦里醒来，觉得全身动不了，你马上拨了 120。现在再看那几张做陶瓷的照片，我还记得你坐在桌边低头画画的样子，也记得那晚你一次次起来照顾我。'
@@ -45,6 +73,7 @@ window.MW_CONTENT = {
       id: 'chengdu', startDate: '2026-10-23', endDate: '2026-10-25',
       title: '希望这是你最难忘的一次成都', kind: 'meeting', tag: '成都与三星堆', place: 'chengdu',
       description: '一起去三星堆，在展厅比动作，晚上又去看了川剧。',
+      dayNotes: {'2026-10-23':'我们一起去了成都。','2026-10-24':'白天逛三星堆，晚上一起看川剧。','2026-10-25':'在成都一起度过旅行的最后一天。'},
       story: [
         '你来过好多次成都，我还是希望你会特别记得这一次。三星堆的展厅里，我们对着镜头学展品的动作。晚上的川剧开场，灯一暗，两个人就安静地坐在一起看。',
         '这趟还有一些只有我们明白的时刻。事情未必都像想象中顺利，我却记住了你那份坚定。'
@@ -57,13 +86,19 @@ window.MW_CONTENT = {
     },
     {
       id: 'beijing-november', startDate: '2026-11-20', endDate: '2026-11-21',
-      title: '石锅鱼的约定，和家里的麻将局', kind: 'meeting', tag: '北京 · 周末', place: 'beijing',
-      description: '周五深夜在北京见面。周六吃了八月说好的石锅鱼，也和爸妈一起打了麻将。',
+      title: '深夜见面，白天打麻将', kind: 'meeting', tag: '北京 · 周末', place: 'beijing',
+      description: '深夜赶到北京见你。第二天和爸妈凑一桌麻将。',
+      dayNotes: {'2026-11-20':'夜里赶到北京，第一件事就是去找你。','2026-11-21':'白天一起吃饭，后来你第二次来我家和爸妈打麻将。'},
       story: [
         '11 月 20 日的那趟夜路一直走到凌晨，到了北京，我直接去找你。那一晚很难忘。第二天早上和晚上，我们又聊了很多，有些话想起来，还是觉得那两天过得很近。',
-        '周六中午终于去吃了滇大池的云南蒸汽石锅鱼。8 月 5 日你在微信里说它真的很好吃。我问“叫啥 我记住”，这顿饭隔了三个多月终于吃上了。',
+        '中午顺便吃了八月聊过的滇大池石锅鱼。',
         '21 日是你第二次来我家和我爸妈打麻将。你大败而归，我胡了一个清一色杠开，我爸还出了个会儿悠七小对。这一局，我们大概还会拿出来讲好多次。'
       ]
+    },
+    {
+      id: 'family-dinner', startDate: '2026-11-22', endDate: '2026-11-22',
+      title: '和爸妈一起吃饭', kind: 'meeting', tag: '北京 · 一桌家常菜', place: 'beijing',
+      description: '周日和爸妈围在一桌吃饭，开动前留了张合照。'
     }
   ],
   milestones: [
@@ -71,6 +106,9 @@ window.MW_CONTENT = {
     {date:'2026-12-20',title:'生日快乐，蔓蔓。',description:'把这一路的日常，送给今天的你。',chapter:'birthday'}
   ],
   photos: [
+    {eventId:'meet-dad',src:'photos/lingshan-july.webp',width:1080,height:1440,caption:'灵山幻境，带着小风扇也走出一身汗'},
+    {eventId:'family-dinner',src:'photos/family-dinner-november.webp',width:1440,height:1080,caption:'11 月 22 日，和爸妈一起吃饭'},
+    {eventId:'october-letter',src:'photos/october-letter-envelope.webp',width:675,height:1200,caption:'10 月 2 日，你送我的信，封口是一枚蓝色火漆'},
     {
       "eventId": "jingdezhen",
       "src": "photos/jingdezhen-together.webp",
@@ -189,13 +227,6 @@ window.MW_CONTENT = {
       "width": 1440,
       "height": 1080,
       "caption": "粉蓝渐变的圆盘"
-    },
-    {
-      "eventId": "beijing-november",
-      "src": "photos/beijing-stone-pot.webp",
-      "width": 1080,
-      "height": 1440,
-      "caption": "十一月终于一起吃上滇大池的石锅鱼"
     }
   ]
 };

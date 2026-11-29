@@ -23,6 +23,7 @@
       <div class="cover-top"><span>写给蔓蔓的日常集</span><span>VOL. 01 / 2026</span></div>
       <div class="cover-main"><div class="cover-title"><p class="eyebrow">THE DAYS THAT BECAME US</p><h1 id="cover-title">把日常<br>写成<span class="us">我们</span>。</h1></div>
       <div class="together-clock" role="timer" aria-live="off" aria-label="从2026年5月18日零点开始的相伴时间"><p>我们在一起</p><div class="together-days"><strong id="together-days">—</strong><span>天</span></div><div class="together-time"><span><b id="together-hours">—</b>小时</span><span><b id="together-minutes">—</b>分</span><span><b id="together-seconds">—</b>秒</span></div><p class="clock-note">始于 2026.05.18 · 时间还在继续</p></div></div>
+      <div class="cover-keepsakes" aria-hidden="true"><span class="cover-sticker">♡</span><span class="cover-sticker second">✿</span><span class="cover-sparkle">✦</span></div>
       <div class="cover-bottom"><p>从一句你好开始，<br>把想念，慢慢写成相见。</p><a class="round-link" href="#beginning" aria-label="向下阅读我们的故事">↓</a></div>
       <div class="cover-index"><span>始于 05.18</span><span>TO MAN, WITH LOVE</span><span>写给 12.20</span></div>
     </section>
@@ -42,19 +43,43 @@
           <div id="calendar-days" class="calendar-days" role="group" aria-labelledby="month-label"></div>
           <div class="legend"><span><i class="legend-meeting"></i>相聚</span><span><i class="legend-milestone"></i>纪念日</span><span><i class="legend-selected"></i>选中</span></div>
         </div>
-        <div class="day-details" aria-live="polite" aria-atomic="true"><p class="eyebrow" id="selected-date"></p><h3 id="selected-title"></h3><p id="selected-description"></p><a id="selected-link" class="text-link" href="#first-date">读这一天的故事 <span aria-hidden="true">↗</span></a><div class="record-count"><strong id="meeting-count">29</strong><span>个相聚日，已写进日历</span></div><p class="calendar-footnote">日历会随我们的回忆，慢慢补全。</p></div>
+        <div class="day-details" aria-live="polite" aria-atomic="true"><p class="eyebrow" id="selected-date"></p><h3 id="selected-title"></h3><p id="selected-description"></p><a id="selected-link" class="text-link" href="#first-date">读这一天的故事 <span aria-hidden="true">↗</span></a><div class="record-count"><strong id="meeting-count">30</strong><span>个相聚日，已写进日历</span></div><p class="calendar-footnote">日历会随我们的回忆，慢慢补全。</p></div>
       </div>
       <div class="places-card" aria-labelledby="places-title">
-        <div class="places-heading"><div><p class="eyebrow">SOMEWHERE, WITH YOU</p><h3 id="places-title">这一天，我们在哪里？</h3></div><label class="date-picker">换一个日子<input id="location-date" type="date" min="2026-05-01" max="2026-12-31"></label></div>
-        <div class="map-shortcuts" aria-label="地点回忆快捷日期"><button type="button" data-map-date="2026-05-31">北京 · 初见</button><button type="button" data-map-date="2026-06-17">六月 · 都在新疆</button><button type="button" data-map-date="2026-07-17">杭州 · 相见</button><button type="button" data-map-date="2026-09-09">九月 · 新疆与杭州</button><button type="button" data-map-date="2026-10-05">景德镇 · 旅行</button><button type="button" data-map-date="2026-10-24">成都 · 旅行</button><button type="button" data-map-date="2026-11-21">北京 · 石锅鱼</button></div>
-        <div class="places-layout"><div class="map-frame"><svg id="places-map" viewBox="0 0 720 400" role="img" aria-labelledby="map-title map-description"><title id="map-title">两个人的城市位置示意</title><desc id="map-description"></desc><image id="map-land" width="720" height="400"/><g id="map-cities"></g><g id="map-positions"></g></svg><span class="map-caption">城市 / 地区示意 · 不显示具体住址</span></div><div class="location-panel" aria-live="polite"><p class="eyebrow" id="map-day-label"></p><div id="location-people"></div><p id="map-status"></p></div></div>
-        <p class="map-footnote">按当天聊天线索和已确认的相聚日期整理，不是实时定位。灰色虚线标记仅代表最近一次记录，不代表当天仍在那里；同一地区也不等于见面。相聚记录更新至 2026.11.21。<a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener noreferrer">底图：Natural Earth</a>（仅陆地轮廓，无行政边界）。</p>
+  <div class="places-heading">
+          <h3 id="places-title">这一天，我们在哪里？</h3>
+          <label class="date-picker">跳到日期 <input id="location-date" type="date" min="2026-05-18" max="2026-12-31"></label>
+        </div>
+        <div class="map-timeline">
+          <div class="timeline-controls">
+            <button id="timeline-back" type="button" aria-label="时间轴前一天">←</button>
+            <input id="timeline-day" type="range" min="0" step="1" value="0" aria-label="拖动日期时间轴">
+            <button id="timeline-forward" type="button" aria-label="时间轴后一天">→</button>
+          </div>
+          <div class="timeline-months" aria-label="跳到月份"></div>
+        </div>
+        <div class="places-layout">
+          <div class="map-frame">
+            <svg id="places-map" viewBox="0 0 720 400" role="img" aria-labelledby="map-title map-description">
+              <title id="map-title">两个人的城市地图</title><desc id="map-description"></desc>
+              <image id="map-land" width="720" height="400"/><g id="map-cities"></g><g id="map-positions"></g>
+            </svg>
+            <div class="map-key"><span class="key-w">W 城昊</span><span class="key-m">M 蔓蔓</span><span class="key-both">M&amp;W 相聚</span></div>
+          </div>
+          <div class="location-panel">
+            <div class="journal-top"><time id="map-day-label"></time><span id="map-status"></span></div>
+            <div id="location-people"></div>
+            <p id="map-journal"></p>
+            <a id="map-story-link" class="related-story" hidden>翻到这页日记</a>
+          </div>
+        </div>
+        <p class="map-footnote">空白日期留给以后补记。空心标记是最近的位置记录。<a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener noreferrer">底图：Natural Earth</a></p>
       </div>
     </section>
 
     <section class="chapter stories-section" id="stories" aria-labelledby="stories-title">
-      <div class="section-kicker"><span>03 / 一路走来的小事</span><span><b id="story-count">21</b> 段相聚与纪念 · <b id="memory-count">42</b> 则聊天小事</span></div>
-      <div class="stories-heading"><p class="eyebrow">LITTLE MOMENTS, OUR STORY</p><h2 id="stories-title">大事记在日历。<br>小事，藏在每一句里。</h2><p class="story-intro">从“我是张快快”，到清华园的初见。后来，我们在景德镇画了一对小盘子，在成都看了川剧，也终于一起吃上八月说好的石锅鱼。</p><p class="excerpt-note">故事按月收录。标着“聊天原话节选”的卡片保留了当时的字句，日期和时刻均为北京时间。</p></div>
+      <div class="section-kicker"><span>03 / 一路走来的小事</span><span><b id="story-count">24</b> 段相聚与纪念 · <b id="memory-count">42</b> 则聊天小事</span></div>
+      <div class="stories-heading"><p class="eyebrow">LITTLE MOMENTS, OUR STORY</p><h2 id="stories-title">大事记在日历。<br>小事，藏在每一句里。</h2><p class="story-intro">从“我是张快快”，到清华园的初见。后来，我们在灵山走出一身汗，在景德镇画了一对小盘子，也围着家里的饭桌拍下了一张合照。</p><p class="excerpt-note">故事按月收录。标着“聊天原话节选”的卡片保留了当时的字句，日期和时刻均为北京时间。</p></div>
       <div class="story-tools"><span>把回忆，一月一月打开。</span><button id="toggle-months" type="button">展开全部月份</button></div>
       <div id="story-timeline"></div>
     </section>

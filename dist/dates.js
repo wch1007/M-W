@@ -8,5 +8,11 @@
     const seconds=Math.max(0,Math.floor((now-Date.parse(`${firstDay}T00:00:00+08:00`))/1000));
     return {days:Math.floor(seconds/86400),hours:Math.floor(seconds%86400/3600),minutes:Math.floor(seconds%3600/60),seconds:seconds%60};
   };
-  window.MW_DATES={expandDays,elapsed};
+  function daysBetween(first, last) {
+    return (dateNumber(last) - dateNumber(first)) / DAY;
+  }
+  function shiftDay(date, days) {
+    return new Date(dateNumber(date) + days * DAY).toISOString().slice(0, 10);
+  }
+  window.MW_DATES={expandDays,elapsed,daysBetween,shiftDay};
 })();
