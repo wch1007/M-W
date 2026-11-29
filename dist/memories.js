@@ -655,6 +655,7 @@ window.MW_MEMORIES = {
       "id": "memory-20",
       "date": "2026-07-20",
       "title": "因为是情侣款",
+      "relatedEvent": "july-for-you",
       "note": "挂在包上，还是珍惜地收起来，都是喜欢的方式。",
       "quotes": [
         {
@@ -1011,6 +1012,7 @@ window.MW_MEMORIES = {
       "id": "memory-29",
       "date": "2026-08-19",
       "title": "七夕的小贺卡",
+      "relatedEvent": "qixi",
       "note": "没能见面的七夕，礼物里还有一张认真准备的小卡片。",
       "quotes": [
         {

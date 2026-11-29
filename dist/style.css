@@ -413,6 +413,53 @@ main, .masthead, footer { max-width: 1380px; }
 .birthday-keepsake .birthday-date { margin: 0; }
 .sticker-cake { --sticker: url("assets/stickers/cake.webp"); width: clamp(66px, 9vw, 118px); transform: rotate(7deg); }
 
+.cover-main {
+  grid-template-columns: minmax(0,1.35fr) minmax(0,.8fr) minmax(0,1fr);
+  gap: clamp(20px,3vw,44px);
+}
+.cover h1 { font-size: clamp(46px,5.1vw,75px); }
+.portrait-print {
+  position: relative;
+  margin: 0;
+  padding: clamp(5px,.65vw,10px);
+  background: #fffcf4;
+  border: 1px solid #dcd4bf;
+  box-shadow: 2px 5px 12px #62523824;
+}
+.portrait-print img { display: block; width: 100%; height: auto; }
+.portrait-print::before {
+  content: "";
+  position: absolute;
+  top: -7px; left: 35%;
+  width: 30%; height: 15px;
+  background: repeating-linear-gradient(50deg,#fff5 0 4px,transparent 4px 8px),#f0d09bda;
+  transform: rotate(-5deg);
+}
+.cover-portrait { width: min(100%,250px); justify-self: center; transform: rotate(3deg); }
+.cover-portrait figcaption { margin: 6px 0 1px; color: #546349; font: 400 clamp(14px,1.4vw,19px)/1.5 var(--display); text-align: center; }
+.birthday-portraits {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: start;
+  gap: clamp(4px,1.4vw,19px);
+  max-width: 455px;
+  margin: 0 auto clamp(32px,5vw,52px);
+  padding: 8px 9px;
+}
+.birthday-portraits .portrait-print { transform: rotate(-4deg); }
+.birthday-portraits .portrait-print:nth-child(2) { margin-top: 14px; transform: rotate(4deg); }
+.birthday-portraits .portrait-print:nth-child(2)::before { background-color: #d6ddb7da; }
+@media (max-width: 950px) {
+  .cover-main { grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); }
+  .cover-main .together-clock { grid-column: 1 / -1; width: min(100%,520px); justify-self: center; }
+}
+@media (max-width: 700px) {
+  .cover-main { gap: 24px 13px; }
+  .cover h1 { font-size: clamp(23px,6.8vw,46px); }
+  .cover-title .eyebrow { font-size: 11px; line-height: 1.5; }
+  .cover-portrait figcaption { font-size: clamp(12px,3vw,16px); }
+}
+
 #story-timeline { display: grid; gap: clamp(11px, 1.4vw, 19px); }
 .month-stories {
   --sticker: url("assets/stickers/twosome.webp");

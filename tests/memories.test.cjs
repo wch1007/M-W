@@ -76,6 +76,9 @@ test('Root and canonical entry load all files locally, in the same order',()=>{
     const sources=[...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]);
     assert.equal(sources.length,5);
     for(const source of sources)assert.ok(fs.existsSync(path.resolve(root,path.dirname(entry),source)));
+    const portraits=[...html.matchAll(/<img src="([^"]+)"/g)].map(match=>match[1]);
+    assert.equal(portraits.length,3);
+    for(const photo of portraits)assert.ok(fs.existsSync(path.resolve(root,path.dirname(entry),photo)));
     assert.ok(html.indexOf('id="calendar"')<html.indexOf('id="stories"'));
   }
 });
