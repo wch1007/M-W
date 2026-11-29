@@ -777,3 +777,12 @@ main, .masthead, footer { max-width: 1380px; }
   background:url("assets/stickers/heated-ski-gloves.webp") center/contain no-repeat;
 }
 #beijing-november .event-story p:last-child::after { background-image:url("assets/stickers/white-dog-pajamas.webp"); }
+
+.journal-location .journal-route { flex-basis:100%; color:#4b6659; padding-left:4px; font-size:13px; }
+
+.story-dog-sticker {
+  float:right; width:clamp(61px,8vw,96px); height:clamp(52px,7vw,81px);
+  margin:0 0 4px clamp(6px,1.4vw,16px); object-fit:contain; transform:rotate(3deg);
+}
+#qixi .story-dog-sticker, #jingdezhen .story-dog-sticker { transform:rotate(-4deg); }
+@media(max-width:365px) { .story-dog-sticker { width:48px; height:43px; } }

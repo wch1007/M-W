@@ -37,8 +37,9 @@
     setTimeout(() => {
       dialog.close();
       document.documentElement.classList.remove('opening-visible');
-      const story = document.querySelector('.story-sheet.is-reading .story-trigger');
-      (story || document.querySelector('.monogram'))?.focus({preventScroll: true});
+      if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+      document.querySelector('.monogram')?.focus({preventScroll: true});
+      window.scrollTo({top: 0, left: 0, behavior: 'instant'});
       document.removeEventListener('visibilitychange', schedulePhoto);
     }, reduce.matches ? 0 : 780);
   }

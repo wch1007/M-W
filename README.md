@@ -45,9 +45,9 @@
 
 ## 网页维护
 
-`dist/index.html` 是长页，`dist/style.css` 是手机与电脑排版，`dist/content.js` 是故事和照片清单，`dist/app.js` 负责故事、日历、计时与照片展示，`dist/dates.js` 负责日期计算。日历范围为 2026 年 5 月至 12 月，相聚日期段包含起止两天并按日期去重。5 月 18 日、8 月 19 日异地七夕、9 月 9 日赴新疆与生日只显示纪念日标记。
+`dist/index.html` 是长页，`dist/style.css` 是手机与电脑排版，`dist/content.js` 是故事和照片清单，`dist/app.js` 负责故事、日历、计时与照片展示，`dist/dates.js` 负责日期计算。日历从 2026 年 5 月 18 日排到北京时间当天，相聚日期段包含起止两天并按日期去重。5 月 18 日、8 月 19 日异地七夕、9 月 9 日赴新疆与生日只显示纪念日标记。
 
-`dist/memories.js` 仅保存拟公开的精选原话及编辑导语；来源行号对照在被忽略的 `data/private/chat-excerpt-provenance.json`。月份使用原生 `details/summary` 默认收起，日历或哈希深链会打开目标所在月份。`dist/places.js` 保存城市级线索和地图计算：当天事实与历史线索分开标注，数据之外的未来日期不推断位置，同处新疆不视作相聚。仅陆地轮廓的本地 SVG 来源为 Natural Earth 公共领域数据；没有地图服务密钥、在线瓦片请求或定位权限。
+`dist/memories.js` 仅保存拟公开的精选原话及编辑导语；来源行号对照在被忽略的 `data/private/chat-excerpt-provenance.json`。月份使用原生 `details/summary` 默认收起，拆开开屏信封会回到封面，之后点击日历或故事链接会打开目标所在月份。`dist/places.js` 保存城市级线索和地图计算：以两人提供的日常城市填充已过去的日期，按出行区间与当天返程覆盖，暂定地点单独标记，相聚按实际见面事件计算。仅陆地轮廓的本地 SVG 来源为 Natural Earth 公共领域数据；没有地图服务密钥、在线瓦片请求或定位权限。
 
 补充故事时，在 `dist/content.js` 的 `events` 中增加一项，字段为稳定的 `id`、`startDate`、`endDate`、`title`、`description`、`tag` 和 `kind`。实际相聚使用 `meeting`，其他纪念事件使用 `milestone`。这里的内容会随网页发布，并同步到公开 GitHub 仓库，只放拟展示内容。
 
