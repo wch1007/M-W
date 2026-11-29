@@ -588,3 +588,56 @@ main, .masthead, footer { max-width: 1380px; }
   .month-heading { grid-template-columns: 37px minmax(0,1fr) 29px 22px; gap: 6px; }
   .month-sticker { width: 32px; }
 }
+
+/* The dated story and the letter inside it have independent open states. */
+#october-letter.is-reading .event-writing::after { content: none; }
+.keepsake-letter { margin: 16px 0; border: 1px solid #dbd2b8; border-radius: 9px; background: #fffaf0; }
+.envelope-handle {
+  display: flex; align-items: center; justify-content: center; gap: clamp(14px,4vw,48px);
+  padding: 33px 14px 17px; min-height: 120px;
+  background: radial-gradient(#d5bf9a70 .8px,transparent .8px) 0 0 / 10px 10px;
+  border-radius: inherit; cursor: pointer; list-style: none;
+}
+.envelope-handle::-webkit-details-marker { display: none; }
+.envelope-handle:focus-visible { outline: 3px solid #487d84; outline-offset: 2px; }
+.paper-envelope {
+  position: relative; display: block; width: clamp(86px,15vw,145px); flex: none; aspect-ratio: 1.65;
+  border-radius: 3px; background: #d8c29e; box-shadow: 1px 4px 6px #775f4032;
+  perspective: 450px; transform: rotate(-4deg);
+}
+.folded-note {
+  position: absolute; inset: 8% 7% 10%; border: 1px solid #d4cab2; border-radius: 2px;
+  background: repeating-linear-gradient(#fffaf0 0 9px,#cfdbd5 9px 10px);
+  transition: transform .55s ease; transform-origin: bottom center;
+}
+.envelope-pocket, .envelope-flap { position: absolute; inset: 0; }
+.envelope-pocket {
+  background: conic-gradient(from -58deg at 50% 60%,#e7d8bb 0deg 116deg,#f5e8ce 116deg 182deg,#eee0c4 182deg 294deg,#faf1df 294deg);
+  clip-path: polygon(0 0,50% 58%,100% 0,100% 100%,0 100%); border-radius: 2px;
+}
+.envelope-flap {
+  height: 68%; background: linear-gradient(#fdf5e3,#e6d5b4); clip-path: polygon(0 0,100% 0,50% 100%);
+  transform-origin: center top; transition: transform .5s ease;
+}
+.wax-seal {
+  display: grid; place-items: center; position: absolute; top: 44%; left: 40%; width: 21%; aspect-ratio: 1;
+  font: 600 clamp(11px,1.3vw,15px)/1 var(--serif); color: #e1f1ef; background: #588697;
+  border: 2px solid #719ba7; border-radius: 46% 52% 45% 55%; box-shadow: 1px 2px 2px #526f706b;
+  transition: opacity .24s, transform .4s;
+}
+.envelope-label { display: grid; gap: 6px; color: #526957; font-size: 14px; }
+.envelope-addressee { font: 24px/1.25 var(--serif); letter-spacing: .14em; }
+.close-letter-text, .keepsake-letter[open] .open-letter-text { display: none; }
+.keepsake-letter[open] .close-letter-text { display: inline; }
+.keepsake-letter[open] .envelope-flap { transform: rotateX(164deg); z-index: 0; }
+.keepsake-letter[open] .folded-note { transform: translateY(-29%); z-index: 1; }
+.keepsake-letter[open] .envelope-pocket { z-index: 2; }
+.keepsake-letter[open] .wax-seal { opacity: 0; transform: translateY(-25%) rotate(-14deg); }
+.letter-spread { display: grid; gap: 14px; align-items: start; padding: 16px; border-top: 1px dashed #d9caab; }
+.keepsake-letter[open] .letter-spread { animation: letter-unfold .5s ease-out; transform-origin: center top; }
+.story-panel .letter-spread .letter-excerpts { margin: 0; }
+.photo-original { display: block; cursor: zoom-in; }
+@keyframes letter-unfold { from {opacity: .35; transform: perspective(600px) rotateX(-7deg) translateY(-8px);} to {opacity: 1; transform: none;} }
+@media (min-width: 820px) { .letter-spread { grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); padding: 23px; } }
+@media (max-width: 700px) { .letter-spread { padding: 10px; } .letter-spread .event-album { grid-row: 1; } }
+@media (prefers-reduced-motion: reduce) { .keepsake-letter * { animation: none !important; transition: none !important; } }

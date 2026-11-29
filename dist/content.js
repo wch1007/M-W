@@ -99,6 +99,11 @@ window.MW_CONTENT = {
       ]
     },
     {
+      id: 'october-flowers', startDate: '2026-10-13', endDate: '2026-10-13',
+      title: '白花瓶里的小花', kind: 'milestone', tag: '十月相册',
+      description: '白色花瓶插着一束彩色的小花，花间还夹了一张手写卡片。'
+    },
+    {
       id: 'chengdu', startDate: '2026-10-23', endDate: '2026-10-25',
       title: '希望这是你最难忘的一次成都', kind: 'meeting', tag: '成都与三星堆', place: 'chengdu',
       description: '一起去三星堆，在展厅比动作，晚上又去看了川剧。',
@@ -147,8 +152,8 @@ window.MW_CONTENT = {
     {"eventId":"july-video-call","src":"photos/july-video-call.webp","width":664,"height":1440,"caption":"7 月 1 日，视频里截下的一帧"},
     {"eventId":"july-camera","src":"photos/july-closeup.webp","width":1440,"height":1080,"caption":"7 月 4 日，留在相册里的一个近镜头"},
     {"eventId":"august-hangzhou","src":"photos/august-first-together.webp","width":1080,"height":1440,"caption":"8 月 1 日，两个人都在杭州"},
-    {"eventId":"october-letter","src":"photos/october-letter-page-one.webp","width":1650,"height":2200,"caption":"展开的信纸 · 第一页","zoom":true},
-    {"eventId":"october-letter","src":"photos/october-letter-page-two.webp","width":1650,"height":2200,"caption":"展开的信纸 · 第二页","zoom":true},
+    {"eventId":"october-letter","src":"photos/october-letter-page-one.webp","width":3024,"height":4032,"caption":"展开的信纸 · 第一页","zoom":true,"preview":"photos/october-letter-page-one-preview.webp"},
+    {"eventId":"october-letter","src":"photos/october-letter-page-two.webp","width":3024,"height":4032,"caption":"展开的信纸 · 第二页","zoom":true,"preview":"photos/october-letter-page-two-preview.webp"},
     {eventId:'meet-dad',src:'photos/lingshan-july.webp',width:1080,height:1440,caption:'灵山幻境，带着小风扇也走出一身汗'},
     {eventId:'beijing-november',src:'photos/family-dinner-november.webp',width:1440,height:1080,caption:'11 月 22 日，和爸妈开饭前的合照。吃完这顿饭，我们四个一起打了麻将。'},
     {eventId:'october-letter',src:'photos/october-letter-envelope.webp',width:675,height:1200,caption:'10 月 2 日，你送我的信，封口是一枚蓝色火漆'},
@@ -270,6 +275,17 @@ window.MW_CONTENT = {
       "width": 1440,
       "height": 1080,
       "caption": "粉蓝渐变的圆盘"
-    }
+    },
+    {"eventId":"jingdezhen","src":"photos/jingdezhen-market-portrait.webp","width":1080,"height":1440,"caption":"10 月 5 日，市集灯光下的蔓蔓"},
+    {"eventId":"jingdezhen","src":"photos/jingdezhen-market-selfie.webp","width":1080,"height":1440,"caption":"金色灯光前的另一张合照"},
+    {"eventId":"jingdezhen","src":"photos/jingdezhen-colours.webp","width":1440,"height":1080,"caption":"10 月 6 日，画盘子用的陶瓷色卡"},
+    {"eventId":"jingdezhen","src":"photos/jingdezhen-brushwork.webp","width":1080,"height":1440,"caption":"从身后拍下你低头画盘子的一刻"},
+    {"eventId":"october-flowers","src":"photos/october-flower-vase.webp","width":1080,"height":1440,"caption":"10 月 13 日，白花瓶里的小花和卡片"},
+    {"eventId":"chengdu","src":"photos/sanxingdui-pig.webp","width":1080,"height":1440,"caption":"三星堆的小猪甜点，和手机里那件展品对照着看"},
+    {"eventId":"ceramics-arrival","src":"photos/ceramics-yellow.webp","width":1440,"height":1080,"caption":"10 月 26 日，烧好的黄色小动物盘子"},
+    {"eventId":"beijing-november","src":"photos/beijing-fish-one.webp","width":1080,"height":1440,"caption":"11 月 21 日中午，石锅鱼端上桌"},
+    {"eventId":"beijing-november","src":"photos/beijing-fish-two.webp","width":1080,"height":1440,"caption":"隔着热气拍下坐在对面的你"},
+    {"eventId":"beijing-november","src":"photos/beijing-fish-three.webp","width":1080,"height":1440,"caption":"同一顿午饭，相机里的下一瞬"},
+    {"eventId":"beijing-november","src":"photos/beijing-fish-four.webp","width":1080,"height":1440,"caption":"11 月 21 日的午饭，连拍的最后一张"}
   ]
 };

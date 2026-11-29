@@ -87,17 +87,25 @@
   function photoFigure(photo) {
     const figure = document.createElement('figure');
     const image = document.createElement('img');
-    image.src = new URL(photo.src, assetBase).href;
+    image.src = new URL(photo.preview || photo.src, assetBase).href;
     image.alt = photo.alt || photo.caption || '';
     image.loading = 'lazy';
     image.decoding = 'async';
     if (photo.width) image.width = photo.width;
     if (photo.height) image.height = photo.height;
-    figure.append(image);
+    if (photo.zoom) {
+      const fullSize = make('a', 'photo-original');
+      fullSize.href = new URL(photo.src, assetBase).href;
+      fullSize.target = '_blank';
+      fullSize.rel = 'noopener';
+      fullSize.setAttribute('aria-label', '放大' + photo.caption);
+      fullSize.append(image);
+      figure.append(fullSize);
+    } else figure.append(image);
     if (photo.caption) figure.append(make('figcaption', '', photo.caption));
     if (photo.zoom) {
       const link = make('a', 'photo-enlarge', '查看信纸大图');
-      link.href = image.src;
+      link.href = new URL(photo.src, assetBase).href;
       link.target = '_blank';
       link.rel = 'noopener';
       link.setAttribute('aria-label', '查看大图 · ' + photo.caption);
@@ -192,6 +200,23 @@
     });
     return {article, body};
   }
+  function letterEnvelope(event, photos) {
+    const letter = make('details', 'keepsake-letter');
+    const summary = make('summary', 'envelope-handle');
+    const drawing = make('span', 'paper-envelope');
+    drawing.setAttribute('aria-hidden', 'true');
+    drawing.append(make('span', 'folded-note'), make('span', 'envelope-pocket'), make('span', 'envelope-flap'), make('span', 'wax-seal', '蔓'));
+    const label = make('span', 'envelope-label');
+    label.append(make('span', 'envelope-addressee', '城昊亲启'), make('span', 'open-letter-text', '拆开信封，读蔓蔓的信'), make('span', 'close-letter-text', '合上信封'));
+    summary.append(drawing, label);
+    const inside = make('div', 'letter-spread');
+    const excerpts = make('div', 'letter-excerpts');
+    excerpts.append(make('h5', '', '蔓蔓的信 · 原话节选'));
+    for (const line of event.letterQuotes) excerpts.append(make('blockquote', '', line));
+    inside.append(excerpts, photoAlbum(photos, event.title));
+    letter.append(summary, inside);
+    return letter;
+  }
   function eventCard(event){
     const {article, body} = storyCard({
       ...event, className: 'story-entry ' + event.kind, date: event.startDate, label: labelDate(event)
@@ -206,15 +231,13 @@
       writing.append(make('p', 'photo-note', event.description));
       article.classList.add('caption-in-body');
     }
-    if (event.letterQuotes?.length) {
-      const excerpt = make('div', 'letter-excerpts');
-      excerpt.append(make('h5', '', '蔓蔓的信 · 原话节选'));
-      for (const line of event.letterQuotes) excerpt.append(make('blockquote', '', line));
-      writing.append(excerpt);
-    }
     if (writing.childElementCount) body.append(writing);
-    if (photos.length) body.classList.add('illustrated-story');
-    if (photos.length) body.append(photoAlbum(photos, event.title));
+    if (event.letterQuotes?.length) {
+      body.append(letterEnvelope(event, photos));
+    } else if (photos.length) {
+      body.classList.add('illustrated-story');
+      body.append(photoAlbum(photos, event.title));
+    }
     body.append(calendarJump(event.startDate, event.title));
     return article;
   }
@@ -270,8 +293,8 @@
       scheduleStoryFollow();
     });
   });
-  function updateExpandButton(){document.querySelector('#toggle-months').textContent=[...timeline.querySelectorAll('details')].every(d=>d.open)?'收起全部月份':'展开全部月份';}
-  document.querySelector('#toggle-months').addEventListener('click',()=>{const groups=[...timeline.querySelectorAll('details')],open=!groups.every(d=>d.open);groups.forEach(d=>d.open=open);updateExpandButton();});
+  function updateExpandButton(){document.querySelector('#toggle-months').textContent=[...timeline.querySelectorAll('.month-stories')].every(d=>d.open)?'收起全部月份':'展开全部月份';}
+  document.querySelector('#toggle-months').addEventListener('click',()=>{const groups=[...timeline.querySelectorAll('.month-stories')],open=!groups.every(d=>d.open);groups.forEach(d=>d.open=open);updateExpandButton();});
   function revealHash(){
     let id;
     try {id=decodeURIComponent(location.hash.slice(1));} catch {return;}

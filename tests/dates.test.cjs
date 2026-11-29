@@ -7,7 +7,7 @@ const scope=vm.createContext({window:{}});
 for(const name of ['dates.js','content.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../dist',name),'utf8'),scope);
 const {MW_CONTENT:data,MW_DATES:dates}=scope.window;
 test('All supplied stories are present, with only confirmed meeting days counted',()=>{
-  assert.equal(data.events.length,24);
+  assert.equal(data.events.length,25);
   const days=dates.expandDays(data.events.filter(e=>e.kind==='meeting'));
   assert.equal(days.size,30);
   for(const key of ['2026-07-31','2026-08-01','2026-08-02','2026-09-24','2026-09-25','2026-09-26'])assert.ok(days.has(key));
