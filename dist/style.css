@@ -374,14 +374,16 @@ body {
 }
 /* The book has a shared gutter; each month has its own inner paper edge. */
 @font-face {
-  font-family: "Scrapbook";
-  src: url("assets/fonts/scrapbook.woff2") format("woff2");
+  font-family: "Diary Hand";
+  src: url("assets/fonts/diary-hand.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
 }
 :root {
-  --display: "Scrapbook", "Yuanti SC", "YouYuan", var(--sans);
+  --display: "Diary Hand", "Kaiti SC", KaiTi, serif;
+  --serif: var(--display);
+  --sans: "Diary Hand", "PingFang SC", "Microsoft YaHei", sans-serif;
   --gutter: clamp(15px, 3.3vw, 52px);
   --leaf-pad: clamp(12px, 2vw, 30px);
 }
@@ -666,7 +668,6 @@ main, .masthead, footer { max-width: 1380px; }
 .post-foot { min-height:46px; padding-top:7px; border-top:1px dashed #b6b99e; }
 .post-foot > span:first-child { color:#756a53; font:italic 15px/1 Georgia,serif; letter-spacing:.06em; }
 .post-foot i { padding:0 6px; color:#aab29c; }
-.rewind-skip { border:0; border-bottom:1px solid #96a38a; background:none; color:#52654e; font:14px/1.6 var(--sans); padding:7px 0; cursor:pointer; }
 .opening-stage { position:relative; display:grid; place-items:center; padding:clamp(26px,6vh,55px) 0; }
 .rewind-stack { position:relative; width:min(87%,47vh,410px); aspect-ratio:1.11; isolation:isolate; }
 .rewind-stack::before,.rewind-stack::after {
@@ -679,7 +680,7 @@ main, .masthead, footer { max-width: 1380px; }
   opacity:0; transform:rotate(-2deg); background:#fffdf6; border:1px solid #d7d0bd; box-shadow:2px 5px 12px #584e382c;
 }
 .rewind-frame.is-current { z-index:1; opacity:1; }
-.rewind-frame.is-leaving { z-index:2; animation:turn-print .36s ease-in both; }
+.rewind-frame.is-leaving { z-index:2; animation:turn-print var(--turn-time,180ms) ease-in both; }
 @keyframes turn-print { from { opacity:1;transform:rotate(-2deg); } to { opacity:0;transform:translate(-12%,-8%) rotate(-10deg); } }
 .rewind-frame img { width:100%; height:100%; min-height:0; object-fit:cover; }
 .rewind-frame figcaption { padding:10px 2px 11px; font:clamp(14px,3.6vw,21px)/1.4 var(--display); color:#42554a; text-align:center; }
@@ -691,7 +692,8 @@ main, .masthead, footer { max-width: 1380px; }
 @keyframes post-arrives { from {opacity:0;transform:translateY(14px) rotate(-3deg)} to {opacity:1;transform:none} }
 .open-book { display:grid; width:100%; justify-items:center; gap:clamp(24px,6vh,45px); padding:0; border:0; background:none; cursor:pointer; color:inherit; }
 .open-book:focus-visible { outline:none; }
-.open-book:focus-visible .open-prompt,.rewind-skip:focus-visible { outline:2px solid #647e68; outline-offset:3px; }
+.open-book:focus-visible .mail-seal { outline:2px dotted #825b43; outline-offset:4px; }
+@media (hover:hover) { .open-book:hover .mail-cover { transform:rotate(-2deg) translateY(-3px); } }
 .mail-cover {
   display:block; position:relative; width:100%; aspect-ratio:1.57; perspective:900px; border-radius:4px;
   background:#c1cdb6; box-shadow:1px 2px 0 #a8b29e,3px 9px 17px #49543a35; transform:rotate(-4deg);
@@ -705,11 +707,9 @@ main, .masthead, footer { max-width: 1380px; }
 .mail-name { bottom:15%; left:8%; font:clamp(23px,6vw,36px)/1.3 var(--display); letter-spacing:.11em; }
 .mail-from { left:9%; bottom:5%; color:#55664d; font:12px/1.3 var(--sans); letter-spacing:.12em; }
 .mail-dogs { right:4%; bottom:4%; width:31%; height:38%; transform:rotate(5deg); }
-.open-prompt { display:inline-flex; align-items:center; gap:18px; padding:10px 21px; border-radius:4px 12px 5px 10px; background:#4f6b57; color:white; font:16px/1.5 var(--display); box-shadow:2px 3px 0 #c6ccb3; }
-.open-prompt i { font:18px Georgia; }
 .is-opening .mail-flap { transform:rotateX(178deg); z-index:0; }
 .is-opening .mail-letter { transform:translateY(-43%); }
-.is-opening .mail-seal,.is-opening .open-prompt { opacity:0; transition:opacity .18s; }
+.is-opening .mail-seal { opacity:0; transition:opacity .18s; }
 .opening.is-opening { animation:enter-journal .78s both; }
 @keyframes enter-journal { 0%,75% {opacity:1} 100% {opacity:0} }
 @media(max-height:480px) { .opening-page { min-height:0; } .opening-stage { padding:18px 0; } .opening-invitation { width:min(45vh,330px); } .open-book { gap:12px; } }

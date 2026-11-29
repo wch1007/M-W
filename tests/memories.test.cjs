@@ -69,7 +69,13 @@ test('Root and canonical entry load all files locally, in the same order',()=>{
     for(const source of sources)assert.ok(fs.existsSync(path.resolve(root,path.dirname(entry),source.split('?')[0])));
     const images=[...html.matchAll(/<img src="([^"]+)"/g)].map(match=>match[1]);
     assert.equal(images.filter(src=>src.includes("photos/man-")).length,3);
-    assert.equal(images.filter(src=>src.includes("assets/flashback/")).length,4);
+    assert.equal(images.filter(src=>src.includes("assets/flashback/")).length,14);
+    const holds = Array.from(html.matchAll(/data-hold="(\d+)"/g), m => Number(m[1]));
+    const photos = holds.slice(0, -1);
+    assert.equal(photos.length,14);
+    assert.ok(photos.every((ms,i) => !i || ms < photos[i-1]));
+    const duration = holds.reduce((sum,ms) => sum+ms,0);
+    assert.ok(duration >= 4800 && duration <= 5600);
     for(const photo of images)assert.ok(fs.existsSync(path.resolve(root,path.dirname(entry),photo)));
     assert.ok(html.indexOf('id="calendar"')<html.indexOf('id="stories"'));
   }

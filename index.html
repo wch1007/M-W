@@ -8,7 +8,8 @@
   <meta name="description" content="王城昊与张蔓，从五月十八日开始的故事。把每一次相聚、每一个平凡日子，慢慢写成我们。">
   <title>M & W · 把日常写成我们</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23eaf4ee'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='43' font-family='serif' fill='%233d725e'%3E%26%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="dist/style.css?v=ink-pups">
+  <link rel="preload" href="dist/assets/fonts/diary-hand.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="dist/style.css?v=rewind-letter">
   <script src="dist/content.js?v=sept-wedding" defer></script>
   <script src="dist/dates.js" defer></script>
   <script src="dist/memories.js" defer></script>
@@ -21,27 +22,36 @@
       <div class="post-head"><span>M <i>&amp;</i> W</span><time datetime="2026-12-20">二〇二六 · 十二月二十日</time></div>
       <div class="opening-stage">
         <div class="rewind-stack" aria-hidden="true">
-          <figure class="rewind-frame is-current"><img src="dist/assets/flashback/november.webp" alt="" fetchpriority="high"><figcaption><time>11.22</time>和爸妈开饭前</figcaption></figure>
-          <figure class="rewind-frame"><img src="dist/assets/flashback/october.webp" alt=""><figcaption><time>10.07</time>回家，一起过生日</figcaption></figure>
-          <figure class="rewind-frame"><img src="dist/assets/flashback/august.webp" alt=""><figcaption><time>08.02</time>我们的《双影奇境》</figcaption></figure>
-          <figure class="rewind-frame"><img src="dist/assets/flashback/july.webp" alt=""><figcaption><time>07.03</time>清华园里的毕业照</figcaption></figure>
-          <figure class="rewind-frame first-hello"><div>你好，张蔓。<span></span></div><figcaption><time>05.18</time>添加了你的微信</figcaption></figure>
+          <figure class="rewind-frame is-current" data-hold="920"><img src="dist/assets/flashback/november.webp" alt="" fetchpriority="high"><figcaption><time datetime="2026-11-22">11.22</time>围在一张桌上</figcaption></figure>
+          <figure class="rewind-frame" data-hold="690"><img src="dist/assets/flashback/fish.webp" alt=""><figcaption><time datetime="2026-11-21">11.21</time>坐在我对面的你</figcaption></figure>
+          <figure class="rewind-frame" data-hold="550"><img src="dist/assets/flashback/yellow-pup.webp" alt=""><figcaption><time datetime="2026-10-26">10.26</time>黄色小狗！</figcaption></figure>
+          <figure class="rewind-frame" data-hold="450"><img src="dist/assets/flashback/opera.webp" alt=""><figcaption><time datetime="2026-10-24">10.24</time>川剧开场了</figcaption></figure>
+          <figure class="rewind-frame" data-hold="380"><img src="dist/assets/flashback/museum.webp" alt=""><figcaption><time datetime="2026-10-24">10.24</time>学一个给你看</figcaption></figure>
+          <figure class="rewind-frame" data-hold="325"><img src="dist/assets/flashback/october.webp" alt=""><figcaption><time datetime="2026-10-07">10.07</time>回家，陪我过生日</figcaption></figure>
+          <figure class="rewind-frame" data-hold="280"><img src="dist/assets/flashback/clay.webp" alt=""><figcaption><time datetime="2026-10-06">10.06</time>蔓蔓老师在画盘子</figcaption></figure>
+          <figure class="rewind-frame" data-hold="245"><img src="dist/assets/flashback/market.webp" alt=""><figcaption><time datetime="2026-10-05">10.05</time>陶溪川的金色夜晚</figcaption></figure>
+          <figure class="rewind-frame" data-hold="210"><img src="dist/assets/flashback/letter.webp" alt=""><figcaption><time datetime="2026-10-02">10.02</time>城昊亲启</figcaption></figure>
+          <figure class="rewind-frame" data-hold="185"><img src="dist/assets/flashback/rose.webp" alt=""><figcaption><time datetime="2026-08-19">08.19</time>门厅里的白玫瑰</figcaption></figure>
+          <figure class="rewind-frame" data-hold="160"><img src="dist/assets/flashback/august.webp" alt=""><figcaption><time datetime="2026-08-02">08.02</time>我们的双人局</figcaption></figure>
+          <figure class="rewind-frame" data-hold="140"><img src="dist/assets/flashback/home.webp" alt=""><figcaption><time datetime="2026-08-01">08.01</time>八月第一张合照</figcaption></figure>
+          <figure class="rewind-frame" data-hold="125"><img src="dist/assets/flashback/fan.webp" alt=""><figcaption><time datetime="2026-07-18">07.18</time>灵山的小风扇</figcaption></figure>
+          <figure class="rewind-frame" data-hold="110"><img src="dist/assets/flashback/july.webp" alt=""><figcaption><time datetime="2026-07-03">07.03</time>你陪我毕业</figcaption></figure>
+          <figure class="rewind-frame first-hello" data-hold="470"><div>你好，张蔓。<span></span></div><figcaption><time>05.18</time>添加了你的微信</figcaption></figure>
         </div>
         <div class="opening-invitation" hidden>
-          <button class="open-book" type="button" aria-label="拆开生日信">
+          <button class="open-book" type="button" aria-label="蔓蔓亲启，拆开城昊的生日信">
             <span class="mail-cover" aria-hidden="true">
               <span class="mail-letter">蔓蔓，生日快乐！</span><span class="mail-flap"></span>
               <span class="mail-pocket"></span><span class="mail-seal">♥</span>
               <span class="mail-name">蔓蔓亲启</span><span class="mail-dogs"></span><span class="mail-from">城昊 手寄</span>
             </span>
-            <span class="open-prompt">拆开生日信 <i aria-hidden="true">↗</i></span>
           </button>
         </div>
       </div>
-      <div class="post-foot"><span>05.18 <i>—</i> 12.20</span><button class="rewind-skip" type="button">跳到信封 ↗</button><span class="post-sign" hidden>给我的寿星 ♡</span></div>
+      <div class="post-foot"><span>05.18 <i>—</i> 12.20</span><span class="post-sign">给我的寿星 ♡</span></div>
     </div>
   </dialog>
-  <script src="dist/opening.js?v=1220-diary"></script>
+  <script src="dist/opening.js?v=rewind-letter"></script>
   <a class="skip-link" href="#beginning">跳到我们的故事</a>
   <header class="masthead"><a class="monogram" href="#top" aria-label="M 与 W，回到开头">M <i>&</i> W</a><span>王城昊 <i>×</i> 张蔓</span><a href="#calendar">相聚日历 <span aria-hidden="true">↗</span></a></header>
   <main id="top">

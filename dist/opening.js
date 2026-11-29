@@ -3,7 +3,6 @@
   if (typeof dialog.showModal !== 'function') return;
   const stack = dialog.querySelector('.rewind-stack');
   const frames = [...stack.children];
-  const skip = dialog.querySelector('.rewind-skip');
   const invitation = dialog.querySelector('.opening-invitation');
   const open = dialog.querySelector('.open-book');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -14,21 +13,22 @@
 
   function showEnvelope() {
     clearTimeout(timer);
-    stack.hidden = skip.hidden = true;
+    stack.hidden = true;
     invitation.hidden = false;
-    dialog.querySelector('.post-sign').hidden = false;
     open.focus({preventScroll: true});
   }
   function turnPhoto() {
     if (current === frames.length - 1) return showEnvelope();
-    frames[current].className = 'rewind-frame is-leaving';
+    const outgoing = frames[current];
+    outgoing.style.setProperty('--turn-time', Math.min(220, Number(frames[current + 1].dataset.hold) * 0.45) + 'ms');
+    outgoing.classList.replace('is-current', 'is-leaving');
     current++;
     frames[current].classList.add('is-current');
     schedulePhoto();
   }
   function schedulePhoto() {
     clearTimeout(timer);
-    if (ready && !document.hidden && !stack.hidden) timer = setTimeout(turnPhoto, 1000);
+    if (ready && !document.hidden && !stack.hidden) timer = setTimeout(turnPhoto, Number(frames[current].dataset.hold));
   }
   function enterBook() {
     if (opening) return;
@@ -45,7 +45,6 @@
   }
   dialog.showModal();
   document.documentElement.classList.add('opening-visible');
-  skip.addEventListener('click', showEnvelope);
   open.addEventListener('click', enterBook);
   dialog.addEventListener('cancel', event => {
     event.preventDefault();
