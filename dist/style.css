@@ -641,3 +641,115 @@ main, .masthead, footer { max-width: 1380px; }
 @media (min-width: 820px) { .letter-spread { grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); padding: 23px; } }
 @media (max-width: 700px) { .letter-spread { padding: 10px; } .letter-spread .event-album { grid-row: 1; } }
 @media (prefers-reduced-motion: reduce) { .keepsake-letter * { animation: none !important; transition: none !important; } }
+
+/* A photo-strip rewind and the envelope that opens the scrapbook. */
+.opening-visible { overflow: hidden; }
+.opening {
+  position: fixed; inset: 0; margin: 0; padding: 20px;
+  width: 100%; height: 100%; height: 100dvh; max-width: none; max-height: none;
+  border: 0; color: #364e42; background-color: #edf1e6;
+  background-image: radial-gradient(ellipse at 75% 16%,#fae9d4 0,transparent 48%),
+    radial-gradient(#a9b79769 .8px,transparent .8px);
+  background-size: auto, 13px 13px;
+}
+.opening[open] { display: grid; place-items: center; }
+.opening::backdrop { background: #edf1e6; }
+.rewind-skip { position: absolute; top: max(20px,env(safe-area-inset-top)); right: max(20px,env(safe-area-inset-right)); border: 1px solid #a8b49c; border-radius: 20px; background: #fff9ed; color: #465b48; padding: 8px 17px; }
+.rewind-stack { position: relative; width: min(78vw,460px); height: min(58vh,425px); }
+.rewind-frame {
+  position: absolute; inset: 0; margin: 0; border: 9px solid #fffaf1; border-bottom: 0;
+  border-radius: 3px; box-shadow: 2px 8px 20px #524d3726;
+  background: #d6dbcb var(--frame-photo) center / contain no-repeat;
+  opacity: 0; display: grid; grid-template-rows: 1fr auto;
+  animation: rewind-print 1.16s ease-in-out var(--delay) both;
+}
+.rewind-frame::after, .mail-cover::before {
+  content: ''; position: absolute; top: -12px; left: 37%; width: 26%; height: 23px;
+  background: repeating-linear-gradient(35deg,#fff6 0 4px,transparent 4px 9px),#e9c984cf;
+  transform: rotate(-4deg);
+}
+.rewind-frame figcaption { grid-row: 2; padding: 9px 3px 12px; text-align: center; background: #fffaf1; font: 17px/1.6 var(--display); }
+.rewind-frame time { margin-right: 8px; font: italic 18px Georgia,serif; color: #8d5f47; }
+.rewind-frame.november { --frame-photo: url("assets/flashback/november.webp"); --delay: 0s; --tilt: -3deg; }
+.rewind-frame.october { --frame-photo: url("assets/flashback/october.webp"); --delay: .96s; --tilt: 2deg; }
+.rewind-frame.august { --frame-photo: url("assets/flashback/august.webp"); --delay: 1.92s; --tilt: -2deg; }
+.rewind-frame.july { --frame-photo: url("assets/flashback/july.webp"); --delay: 2.88s; --tilt: 3deg; }
+.rewind-frame.may { --delay: 3.84s; --tilt: -2deg; background: repeating-linear-gradient(#fcf8e8 0 30px,#dce2cd 30px 31px); }
+.rewind-frame.may span { align-self: center; text-align: center; font: clamp(32px,7vw,57px)/1.4 var(--display); }
+@keyframes rewind-print {
+  0% { opacity: 0; transform: translateY(8px) rotate(var(--tilt)); }
+  17%,82% { opacity: 1; transform: translateY(0) rotate(var(--tilt)); }
+  100% { opacity: 0; transform: translateY(-7px) rotate(0); }
+}
+.open-book { display: grid; justify-items: center; gap: 30px; border: 0; padding: 18px 10px; background: transparent; color: inherit; cursor: pointer; }
+.mail-cover {
+  position: relative; display: grid; place-items: center; width: min(72vw,350px); aspect-ratio: 1.65;
+  background: repeating-linear-gradient(135deg,#96aa96 0 9px,#fff6e6 9px 18px,#d8a9a0 18px 27px,#fff6e6 27px 36px) border-box;
+  border: 5px solid transparent; box-shadow: 2px 7px 15px #594e362b; transform: rotate(-4deg);
+}
+.mail-cover::after { content: ''; position: absolute; inset: 0; background: #fff4d9; z-index: 0; }
+.mail-cover > *, .mail-cover::before { z-index: 1; }
+.mail-cover > span { font: clamp(28px,6vw,41px)/1.55 var(--serif); letter-spacing: .14em; border-bottom: 1px solid #9c9b82; }
+.mail-stamp { position: absolute; top: 9px; right: 10px; padding: 5px; border: 2px dotted #739395; font: bold 12px/1.02 Georgia,serif; background: #d5e7df; color: #4b7375; }
+.mail-sign { position: absolute; right: 8%; bottom: 9%; font: 14px var(--serif); }
+.open-prompt { border-radius: 22px; padding: 8px 24px; background: #466c51; color: #fffdf2; font-size: 16px; }
+.open-book:focus-visible { outline: 2px dashed #668366; outline-offset: 5px; }
+.opening-invitation { animation: envelope-arrives .4s ease-out both; }
+@keyframes envelope-arrives { from {opacity:.25;transform:translateY(8px)} to {opacity:1;transform:none} }
+@media(prefers-reduced-motion:reduce) { .opening * { animation: none !important; } }
+
+/* Tiny portrait prints, slipped between the pages. */
+.cover-portrait { width: min(80%,164px); border-radius: 4px 4px 14px 4px; transform: rotate(-7deg); box-shadow: 4px 4px 0 #eedab7,7px 7px 0 #b5c9ad,9px 10px 12px #55433222; }
+.cover-portrait::after, .birthday-portraits::after {
+  content:''; position:absolute; pointer-events:none; width:55px; aspect-ratio:1;
+  background: url("assets/stickers/sleepy-pup.webp") center / contain no-repeat;
+}
+.cover-portrait::after { right:-22px; bottom:26px; transform: rotate(12deg); }
+.cover-portrait figcaption { font-size: clamp(12px,1.1vw,15px); }
+.birthday-portraits { position: relative; max-width: 302px; gap: 0; padding: 5px 17px 6px 10px; }
+.birthday-portraits .portrait-print:first-child { transform: rotate(-9deg); box-shadow: -3px 4px 0 #d3dfbb, 1px 7px 12px #594e3626; }
+.birthday-portraits .portrait-print:nth-child(2) { transform: rotate(7deg); margin: 20px 0 0 -4px; box-shadow: 3px 3px 0 #e8ceaa, 1px 7px 12px #594e3626; }
+.birthday-portraits::after { left: 42%; bottom: -11px; background-image: url("assets/stickers/warm-mittens.webp"); }
+#august-hangzhou { --story-sticker: url("assets/stickers/game-pair.webp"); }
+#nba-and-cooking { --story-sticker: url("assets/stickers/bunny-chef.webp"); }
+#august-hangzhou.is-reading .event-writing::after,
+#nba-and-cooking.is-reading .story-panel::before { content:''; display:block; width:68px; height:55px; background:var(--story-sticker) center/contain no-repeat; }
+#august-hangzhou .album-track figure:has(img[src$="august-chef.webp"])::after {
+  content:''; position:absolute; right:5px; bottom:4px; width:46px; height:50px;
+  pointer-events:none; background:url("assets/stickers/bunny-chef.webp") center/contain no-repeat;
+}
+@media(max-width:700px) {
+  .cover-portrait { width:min(80%,107px); }
+  .cover-portrait::after { right:-14px; bottom:24px; width:37px; }
+  .birthday-portraits { max-width:min(220px,76%); }
+  .birthday-portraits::after { width:40px; }
+}
+
+/* One diary entry per date, with its chat fragments tucked underneath. */
+.journal-day + .journal-day { margin-top: 17px; }
+.journal-day > .story-sheet { padding:0; margin:0; }
+.day-caption { display:flex; gap:12px; align-items:baseline; padding:8px 3px 4px; }
+.day-caption time { flex:none; font:17px/1.4 var(--display); color:#52714b; }
+.day-caption p { margin:0; font:15px/1.65 var(--sans); color:#425344; }
+.chat-slips { margin:7px 0 10px clamp(4px,2vw,25px); max-width:635px; padding:5px 4px 1px; }
+.slip-label { margin:0 0 7px 3px; font:500 12px/1.6 var(--sans); color:#615b47; }
+.chat-slips .memory-card.story-sheet {
+  display:block; padding:0; margin:0 0 7px; border:1px solid #dfd5af; border-radius:2px 5px 9px 3px;
+  background:linear-gradient(120deg,#fff5cf,#fffbed 85%); box-shadow:1px 3px 0 #b7aa7523;
+}
+.chat-slips .memory-card.story-sheet::before {
+  content: ''; position: absolute; top: -3px; left: 66%; width: 29px; height: 7px;
+  background: repeating-linear-gradient(40deg,#fffa 0 3px,transparent 3px 6px),#dece9eab;
+  transform: rotate(5deg); pointer-events: none;
+}
+.chat-slips .story-trigger, .chat-slips .is-reading .story-trigger { display:grid; grid-template-columns:minmax(0,1fr) 25px; padding:8px 12px; gap:2px 6px; }
+.chat-slips .story-date { grid-column:1; font:12px/1.4 var(--sans); }
+.chat-slips .story-sheet-summary { grid-column:1; }
+.chat-slips .story-indicator { grid-column:2; grid-row:1/span 2; width:24px; height:24px; }
+.chat-slips .story-sheet-title { font:600 15px/1.6 var(--sans); display:inline; }
+.chat-slips .story-tag { font:11px/1.4 var(--sans); margin-right:6px; padding:2px 5px; }
+.chat-slips .story-teaser { font:13px/1.6 var(--sans); }
+.chat-slips .memory-card .story-panel { margin:0 12px 12px; padding:8px 0 0; border:0; border-top:1px dashed #cfc39d; }
+.chat-slips .dialogue { gap:6px; }
+.chat-slips .bubble { padding:6px 10px; }
+.chat-slips .bubble p { font-size:14px; line-height:1.65; }

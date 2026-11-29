@@ -74,7 +74,7 @@ test('Root and canonical entry load all files locally, in the same order',()=>{
   for(const entry of ['index.html','dist/index.html']){
     const html=fs.readFileSync(path.join(root,entry),'utf8');
     const sources=[...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]);
-    assert.equal(sources.length,5);
+    assert.equal(sources.length,6);
     for(const source of sources)assert.ok(fs.existsSync(path.resolve(root,path.dirname(entry),source)));
     const portraits=[...html.matchAll(/<img src="([^"]+)"/g)].map(match=>match[1]);
     assert.equal(portraits.length,3);

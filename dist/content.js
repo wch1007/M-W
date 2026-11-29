@@ -39,12 +39,12 @@ window.MW_CONTENT = {
       title: '第二次来杭州，和你一起过到八月', kind: 'meeting', tag: '杭州 · 两个人的周末', place: 'hangzhou',
       description: '七月最后一天，你又来杭州。我们一起迎来八月，还一起看了蜘蛛侠。',
       story: [
-        '8 月 1 日，我们在杭州一起过了八月的第一天。这个周末一起看了蜘蛛侠。第二天你坐上返程的车，我们还在微信里接着聊电影的剧情。你说“这两天杭州的天封神”，我也很喜欢这两天，尤其是有你在的那部分。'
+        '8 月 1 日，我们在杭州一起过了八月的第一天。这个周末一起看了蜘蛛侠。8 月 2 日，还有大厨做饭、两个人一起玩《双影奇境》的回忆。你坐上返程的车后，我们还在微信里接着聊电影的剧情。你说“这两天杭州的天封神”，我也很喜欢这两天，尤其是有你在的那部分。'
       ],
       dayNotes: {
         '2026-07-31': '七月最后一天，你第二次来杭州找我。',
         '2026-08-01': '八月的第一天，我们一起在杭州过周末。那趟杭州行还一起看了蜘蛛侠。',
-        '2026-08-02': '杭州周末的最后一天。你坐上返程的车，我们在微信里接着聊蜘蛛侠。'
+        '2026-08-02': '杭州周末的最后一天，大厨做饭，还一起玩了《双影奇境》。你坐上返程的车，我们在微信里接着聊蜘蛛侠。'
       }
     },
     {
@@ -152,6 +152,8 @@ window.MW_CONTENT = {
     {"eventId":"july-video-call","src":"photos/july-video-call.webp","width":664,"height":1440,"caption":"7 月 1 日，视频里截下的一帧"},
     {"eventId":"july-camera","src":"photos/july-closeup.webp","width":1440,"height":1080,"caption":"7 月 4 日，留在相册里的一个近镜头"},
     {"eventId":"august-hangzhou","src":"photos/august-first-together.webp","width":1080,"height":1440,"caption":"8 月 1 日，两个人都在杭州"},
+    {"eventId":"august-hangzhou","src":"photos/august-chef.webp","width":300,"height":400,"caption":"8 月 2 日，大厨做饭"},
+    {"eventId":"august-hangzhou","src":"photos/august-split-fiction.webp","width":1440,"height":1080,"caption":"8 月 2 日，我们的《双影奇境》"},
     {"eventId":"october-letter","src":"photos/october-letter-page-one.webp","width":3024,"height":4032,"caption":"展开的信纸 · 第一页","zoom":true,"preview":"photos/october-letter-page-one-preview.webp"},
     {"eventId":"october-letter","src":"photos/october-letter-page-two.webp","width":3024,"height":4032,"caption":"展开的信纸 · 第二页","zoom":true,"preview":"photos/october-letter-page-two-preview.webp"},
     {eventId:'meet-dad',src:'photos/lingshan-july.webp',width:1080,height:1440,caption:'灵山幻境，带着小风扇也走出一身汗'},
@@ -197,7 +199,7 @@ window.MW_CONTENT = {
       "src": "photos/jingdezhen-blue-plate.webp",
       "width": 1080,
       "height": 1440,
-      "caption": "工作台上的蓝色陶瓷盘"
+      "caption": "我大写意的作品，你还记得技法么"
     },
     {
       "eventId": "jingdezhen",
@@ -211,7 +213,7 @@ window.MW_CONTENT = {
       "src": "photos/jingdezhen-studio.webp",
       "width": 1080,
       "height": 1440,
-      "caption": "桌上摆着正在制作的陶瓷"
+      "caption": "我们的大作烧制前的样子"
     },
     {
       "eventId": "october-birthday",
@@ -253,28 +255,28 @@ window.MW_CONTENT = {
       "src": "photos/ceramics-tray.webp",
       "width": 1440,
       "height": 1080,
-      "caption": "拆开包裹看到的小托盘"
+      "caption": "我们一起勾勒的哆啦盘"
     },
     {
       "eventId": "ceramics-arrival",
       "src": "photos/ceramics-blue.webp",
       "width": 1440,
       "height": 1080,
-      "caption": "烧好的蓝色陶瓷盘"
+      "caption": "大写意成功"
     },
     {
       "eventId": "ceramics-arrival",
       "src": "photos/ceramics-pair.webp",
       "width": 1440,
       "height": 1080,
-      "caption": "终于到手的一对手绘小盘子"
+      "caption": "线条小狗！"
     },
     {
       "eventId": "ceramics-arrival",
       "src": "photos/ceramics-gradient.webp",
       "width": 1440,
       "height": 1080,
-      "caption": "粉蓝渐变的圆盘"
+      "caption": "烧制前没想到这么好看"
     },
     {"eventId":"jingdezhen","src":"photos/jingdezhen-market-portrait.webp","width":1080,"height":1440,"caption":"10 月 5 日，市集灯光下的蔓蔓"},
     {"eventId":"jingdezhen","src":"photos/jingdezhen-market-selfie.webp","width":1080,"height":1440,"caption":"金色灯光前的另一张合照"},

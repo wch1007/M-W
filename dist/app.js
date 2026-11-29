@@ -20,8 +20,7 @@
   const timeline=document.querySelector('#story-timeline');
   const make=(tag,className,text)=>{const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node;};
   const scrollBehavior=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
-  const manuallyClosed = new WeakSet();
-  let readingFrame = 0;
+  let activeStory = null;
 
   function updateStory(card, expanded) {
     const button = card.querySelector('.story-trigger');
@@ -33,39 +32,17 @@
     card.classList.toggle('is-reading', expanded);
   }
 
-  function keepReadingPosition(change) {
-    // Use a landmark below the stories so a fold above the viewport doesn't move the text on screen.
-    const landmark = document.querySelector('#birthday');
-    const before = landmark.getBoundingClientRect().top;
-    change();
-    const shift = landmark.getBoundingClientRect().top - before;
-    if (Math.abs(shift) > 0.5) window.scrollBy({top: shift, behavior: 'instant'});
-  }
-
-  function followReadingPosition() {
-    readingFrame = 0;
-    const cards = timeline.querySelectorAll('.month-stories[open] .story-sheet');
-    const height = window.innerHeight;
-    const passed = [];
-    for (const card of cards) {
-      const {top, bottom} = card.getBoundingClientRect();
-      if (bottom <= 0 || top >= height) manuallyClosed.delete(card);
-      if (bottom <= 0 && card.classList.contains('is-reading')) passed.push(card);
+  function selectStory(card, anchor = false) {
+    if (card === activeStory) return;
+    const top = anchor && card ? card.getBoundingClientRect().top : null;
+    if (activeStory) updateStory(activeStory, false);
+    activeStory = card;
+    if (card) updateStory(card, true);
+    // Keep the clicked heading under the pointer when a long previous page folds away.
+    if (top !== null && top >= 0 && top < window.innerHeight) {
+      const shift = card.getBoundingClientRect().top - top;
+      if (Math.abs(shift) > 1) window.scrollBy({top: shift, behavior: 'instant'});
     }
-    if (passed.length) keepReadingPosition(() => passed.forEach(card => updateStory(card, false)));
-
-    for (const card of cards) {
-      const {top, bottom} = card.getBoundingClientRect();
-      if (top >= height * 0.85) break;
-      if (bottom <= 0 || manuallyClosed.has(card) || card.classList.contains('is-reading')) continue;
-      // When returning from below, keep the visible end of a partially hidden story in place.
-      if (top < 0) keepReadingPosition(() => updateStory(card, true));
-      else updateStory(card, true);
-    }
-  }
-
-  function scheduleStoryFollow() {
-    if (!readingFrame) readingFrame = requestAnimationFrame(followReadingPosition);
   }
   function selectDate(key,scroll=false){
     if (key < data.firstDay || key > timelineEnd) return;
@@ -183,7 +160,8 @@
     const titleNode = make('span', 'story-sheet-title', title);
     titleNode.id = id + '-title';
     const summary = make('span', 'story-sheet-summary');
-    summary.append(make('span', 'story-tag', tag), titleNode, make('span', 'story-teaser', description));
+    summary.append(make('span', 'story-tag', tag), titleNode);
+    if (description) summary.append(make('span', 'story-teaser', description));
     const icon = make('span', 'story-indicator', '+');
     icon.setAttribute('aria-hidden', 'true');
     button.append(stamp, summary, icon);
@@ -192,12 +170,7 @@
     body.id = id + '-body';
     body.hidden = true;
     article.append(heading, body);
-    button.addEventListener('click', () => {
-      const open = !article.classList.contains('is-reading');
-      if (open) manuallyClosed.delete(article);
-      else manuallyClosed.add(article);
-      updateStory(article, open);
-    });
+    button.addEventListener('click', () => selectStory(activeStory === article ? null : article, true));
     return {article, body};
   }
   function letterEnvelope(event, photos) {
@@ -241,15 +214,15 @@
     body.append(calendarJump(event.startDate, event.title));
     return article;
   }
-  function memoryCard(memory){
+  function memoryCard(memory, showNote = true){
     const {article, body} = storyCard({
-      ...memory, className: 'memory-card', label: shortDate(memory.date), description: memory.note, tag: '聊天原话节选'
+      ...memory, className: 'memory-card', label: shortDate(memory.date), description: showNote ? memory.note : '', tag: '聊天原话节选'
     });
     const quotes=make('div','dialogue');
     for(const line of memory.quotes){const bubble=make('blockquote',`bubble person-${line.who}`);bubble.append(make('span','speaker',`${line.who==='W'?'城昊 · W':'蔓蔓 · M'} · ${line.time}`),make('p','',line.text));quotes.append(bubble);}
     body.append(quotes,calendarJump(memory.date,memory.title));
     if (memory.relatedEvent) {
-      const link = make('a', 'related-story', '读后来发生的故事');
+      const link = make('a', 'related-story', '翻到相关日记');
       link.href = `#${memory.relatedEvent}`;
       body.append(link);
     }
@@ -264,33 +237,44 @@
     sticker.setAttribute('aria-hidden', 'true');
     summary.append(number,copy,sticker,make('span','month-toggle','＋'));group.append(summary);
     const body = make('div', 'month-body');
-    for (const visit of data.events.filter(e => e.startDate.slice(0,7) < monthInfo.key && e.endDate.slice(0,7) >= monthInfo.key)) {
-      const link = make('a', 'related-story', labelDate(visit) + ' · ' + visit.title);
-      link.href = '#' + visit.id;
-      body.append(link);
+    // A visit spanning two months has one story and an entry point in each month.
+    const visits = data.events.filter(e => e.startDate.slice(0,7) <= monthInfo.key && e.endDate.slice(0,7) >= monthInfo.key);
+    const entries = new Map(visits.map(visit => [visit.startDate, {visit, notes: []}]));
+    for (const memory of snippets) {
+      const visit = visits.find(e => e.startDate <= memory.date && memory.date <= e.endDate);
+      const key = visit?.startDate || memory.date;
+      if (!entries.has(key)) entries.set(key, {notes: []});
+      entries.get(key).notes.push(memory);
     }
-    if (events.length) {
-      const eventList = make('div', 'monthly-events');
-      eventList.append(make('h3', 'collection-heading', '值得圈起来的日子'), ...events.map(eventCard));
-      body.append(eventList);
-    }
-    if (snippets.length) {
-      const snippetsList = make('div', 'memory-grid');
-      snippetsList.append(...snippets.map(memoryCard));
-      body.append(make('h3', 'collection-heading', '藏在聊天里的小事'), snippetsList);
+    for (const [date, {visit, notes}] of [...entries].sort(([a], [b]) => a.localeCompare(b))) {
+      const day = make('div', 'journal-day');
+      if (visit?.startDate.startsWith(monthInfo.key)) {
+        day.append(eventCard(visit));
+      } else if (visit) {
+        const link = make('a', 'related-story', labelDate(visit) + ' · ' + visit.title);
+        link.href = '#' + visit.id;
+        day.append(link);
+      } else {
+        const intro = make('div', 'day-caption');
+        const stamp = make('time', '', shortDate(date));
+        stamp.dateTime = date;
+        intro.append(stamp, make('p', '', notes[0].note));
+        day.append(intro);
+      }
+      if (notes.length) {
+        const bundle = make('div', 'chat-slips');
+        bundle.append(make('h3', 'slip-label', '藏在聊天里的小事'));
+        for (const [i, memory] of notes.entries()) bundle.append(memoryCard(memory, !!visit || i > 0));
+        day.append(bundle);
+      }
+      body.append(day);
     }
     group.append(body);
     timeline.append(group);
     group.addEventListener('toggle',()=>{
       group.querySelector('.month-toggle').textContent=group.open?'−':'＋';
-      if (!group.open) {
-        for (const card of group.querySelectorAll('.story-sheet')) {
-          manuallyClosed.delete(card);
-          if (card.classList.contains('is-reading')) updateStory(card, false);
-        }
-      }
+      if (!group.open && activeStory && group.contains(activeStory)) selectStory(null);
       updateExpandButton();
-      scheduleStoryFollow();
     });
   });
   function updateExpandButton(){document.querySelector('#toggle-months').textContent=[...timeline.querySelectorAll('.month-stories')].every(d=>d.open)?'收起全部月份':'展开全部月份';}
@@ -305,14 +289,9 @@
     if (!month) return;
     month.open=true;
     const card=target.closest('.story-sheet');
-    if (card) {
-      manuallyClosed.delete(card);
-      updateStory(card, true);
-    }
+    if (card) selectStory(card);
     target.scrollIntoView({behavior:'instant',block:'start'});
   }
-  window.addEventListener('scroll', scheduleStoryFollow, {passive:true});
-  window.addEventListener('resize', scheduleStoryFollow);
   window.addEventListener('hashchange',revealHash);
   document.addEventListener('click',event=>{const link=event.target.closest('a[href^="#"]');if(link&&link.hash===location.hash)revealHash();});
   revealHash();
