@@ -1,23 +1,46 @@
 (() => {
   const dialog = document.getElementById('opening');
   if (typeof dialog.showModal !== 'function') return;
+  const stack = dialog.querySelector('.rewind-stack');
+  const frames = [...stack.children];
   const skip = dialog.querySelector('.rewind-skip');
-  const frames = dialog.querySelector('.rewind-stack');
   const invitation = dialog.querySelector('.opening-invitation');
   const open = dialog.querySelector('.open-book');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
   let timer;
+  let ready = false;
+  let opening = false;
 
   function showEnvelope() {
     clearTimeout(timer);
-    frames.hidden = skip.hidden = true;
+    stack.hidden = skip.hidden = true;
     invitation.hidden = false;
+    dialog.querySelector('.post-sign').hidden = false;
     open.focus({preventScroll: true});
   }
+  function turnPhoto() {
+    if (current === frames.length - 1) return showEnvelope();
+    frames[current].className = 'rewind-frame is-leaving';
+    current++;
+    frames[current].classList.add('is-current');
+    schedulePhoto();
+  }
+  function schedulePhoto() {
+    clearTimeout(timer);
+    if (ready && !document.hidden && !stack.hidden) timer = setTimeout(turnPhoto, 1000);
+  }
   function enterBook() {
-    dialog.close();
-    document.documentElement.classList.remove('opening-visible');
-    const story = document.querySelector('.story-sheet.is-reading .story-trigger');
-    (story || document.querySelector('.monogram'))?.focus({preventScroll: true});
+    if (opening) return;
+    opening = true;
+    dialog.classList.add('is-opening');
+    setTimeout(() => {
+      dialog.close();
+      document.documentElement.classList.remove('opening-visible');
+      const story = document.querySelector('.story-sheet.is-reading .story-trigger');
+      (story || document.querySelector('.monogram'))?.focus({preventScroll: true});
+      document.removeEventListener('visibilitychange', schedulePhoto);
+    }, reduce.matches ? 0 : 780);
   }
   dialog.showModal();
   document.documentElement.classList.add('opening-visible');
@@ -28,6 +51,14 @@
     if (invitation.hidden) showEnvelope();
     else enterBook();
   });
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) showEnvelope();
-  else timer = setTimeout(showEnvelope, 5000);
+  if (reduce.matches) return showEnvelope();
+  document.addEventListener('visibilitychange', schedulePhoto);
+  const photos = Array.from(stack.querySelectorAll('img'));
+  Promise.race([
+    Promise.allSettled(photos.map(photo => photo.decode())),
+    new Promise(resolve => setTimeout(resolve, 1800))
+  ]).then(() => {
+    ready = true;
+    schedulePhoto();
+  });
 })();
