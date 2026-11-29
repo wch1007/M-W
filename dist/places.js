@@ -45,7 +45,7 @@
     {start:'2026-10-13',end:'2026-10-22',who:'M',place:'xinjiang',note:'蔓蔓在新疆。'},
     {start:'2026-10-26',end:'2026-11-01',who:'M',place:'xinjiang',note:'成都回来后，蔓蔓继续在新疆。'}
   ];
-  const meetingPlaces={ 'first-date':'beijing',flowers:'beijing','first-movie':'beijing','nba-and-cooking':'beijing','back-from-xinjiang':'beijing',graduation:'beijing','graduation-photos':'beijing','surprise-visit':'beijing','our-city':'hangzhou','meet-dad':'hangzhou','hangzhou-again':'hangzhou','beijing-suit':'beijing','mid-autumn':'beijing'};
+  const meetingPlaces={ 'first-date':'beijing',flowers:'beijing','first-movie':'beijing','nba-and-cooking':'beijing','back-from-xinjiang':'beijing',graduation:'beijing','graduation-photos':'beijing','surprise-visit':'beijing','beijing-suit':'beijing','mid-autumn':'beijing'};
   function locate(who,date,events){
     if(date<'2026-05-18'||date>'2026-11-22')return null;
     const facts=observations.filter(o=>o.who===who&&o.date<=date);

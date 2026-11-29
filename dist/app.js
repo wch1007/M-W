@@ -6,7 +6,7 @@
   const monthKey=(y,m)=>`${y}-${pad(m+1)}`,dateKey=(y,m,d)=>`${monthKey(y,m)}-${pad(d)}`;
   const actualMeetings=data.events.filter(event=>event.kind==='meeting');
   const meetingDays=window.MW_DATES.expandDays(actualMeetings);
-  let selected=actualMeetings.at(-1)?.startDate||data.firstDay;
+  let selected=actualMeetings.at(-1)?.endDate||data.firstDay;
   let [year,month]=selected.split('-').map(Number);month-=1;
   document.querySelector('#meeting-count').textContent=meetingDays.size;
   document.querySelector('#story-count').textContent=data.events.length;
@@ -20,10 +20,8 @@
   const timeline=document.querySelector('#story-timeline');
   const make=(tag,className,text)=>{const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node;};
   const scrollBehavior=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
-  let activeStory = null;
+  const manuallyClosed = new WeakSet();
   let readingFrame = 0;
-  let readingPosition = window.scrollY;
-  let manualClosePosition = null;
 
   function updateStory(card, expanded) {
     const button = card.querySelector('.story-trigger');
@@ -35,41 +33,34 @@
     card.classList.toggle('is-reading', expanded);
   }
 
-  function setActiveStory(nextStory, anchor = nextStory, manual = false) {
-    if (nextStory === activeStory) return;
-    const before = anchor?.getBoundingClientRect().top;
-    if (activeStory) updateStory(activeStory, false);
-    activeStory = nextStory;
-    if (activeStory) updateStory(activeStory, true);
-    if (anchor && Number.isFinite(before)) {
-      const move = anchor.getBoundingClientRect().top - before;
-      // Collapsing a story above the reader must keep the newly reached title in place.
-      if (Math.abs(move) > 1) window.scrollBy({top: move, behavior: 'instant'});
-    }
-    readingPosition = window.scrollY;
-    manualClosePosition = manual ? readingPosition : null;
+  function keepReadingPosition(change) {
+    // Use a landmark below the stories so a fold above the viewport doesn't move the text on screen.
+    const landmark = document.querySelector('#birthday');
+    const before = landmark.getBoundingClientRect().top;
+    change();
+    const shift = landmark.getBoundingClientRect().top - before;
+    if (Math.abs(shift) > 0.5) window.scrollBy({top: shift, behavior: 'instant'});
   }
 
   function followReadingPosition() {
     readingFrame = 0;
-    const scrollY = window.scrollY;
-    if (manualClosePosition !== null && Math.abs(scrollY - manualClosePosition) < 12) return;
-    manualClosePosition = null;
-    const movingUp = scrollY < readingPosition;
-    readingPosition = scrollY;
-    const line = window.innerHeight * (movingUp ? 0.30 : 0.38);
     const cards = timeline.querySelectorAll('.month-stories[open] .story-sheet');
-    let reached = null;
+    const height = window.innerHeight;
+    const passed = [];
     for (const card of cards) {
-      const bounds = card.getBoundingClientRect();
-      if (bounds.top > line) break;
-      if (bounds.bottom > line || bounds.bottom >= 0) reached = card;
+      const {top, bottom} = card.getBoundingClientRect();
+      if (bottom <= 0 || top >= height) manuallyClosed.delete(card);
+      if (bottom <= 0 && card.classList.contains('is-reading')) passed.push(card);
     }
-    if (reached) {
-      setActiveStory(reached);
-    } else if (activeStory && activeStory.getBoundingClientRect().bottom < 0) {
-      const footer = document.querySelector('#birthday');
-      setActiveStory(null, footer);
+    if (passed.length) keepReadingPosition(() => passed.forEach(card => updateStory(card, false)));
+
+    for (const card of cards) {
+      const {top, bottom} = card.getBoundingClientRect();
+      if (top >= height * 0.85) break;
+      if (bottom <= 0 || manuallyClosed.has(card) || card.classList.contains('is-reading')) continue;
+      // When returning from below, keep the visible end of a partially hidden story in place.
+      if (top < 0) keepReadingPosition(() => updateStory(card, true));
+      else updateStory(card, true);
     }
   }
 
@@ -193,7 +184,12 @@
     body.id = id + '-body';
     body.hidden = true;
     article.append(heading, body);
-    button.addEventListener('click', () => setActiveStory(activeStory === article ? null : article, article, true));
+    button.addEventListener('click', () => {
+      const open = !article.classList.contains('is-reading');
+      if (open) manuallyClosed.delete(article);
+      else manuallyClosed.add(article);
+      updateStory(article, open);
+    });
     return {article, body};
   }
   function eventCard(event){
@@ -245,6 +241,11 @@
     sticker.setAttribute('aria-hidden', 'true');
     summary.append(number,copy,sticker,make('span','month-toggle','＋'));group.append(summary);
     const body = make('div', 'month-body');
+    for (const visit of data.events.filter(e => e.startDate.slice(0,7) < monthInfo.key && e.endDate.slice(0,7) >= monthInfo.key)) {
+      const link = make('a', 'related-story', labelDate(visit) + ' · ' + visit.title);
+      link.href = '#' + visit.id;
+      body.append(link);
+    }
     if (events.length) {
       const eventList = make('div', 'monthly-events');
       eventList.append(make('h3', 'collection-heading', '值得圈起来的日子'), ...events.map(eventCard));
@@ -259,7 +260,12 @@
     timeline.append(group);
     group.addEventListener('toggle',()=>{
       group.querySelector('.month-toggle').textContent=group.open?'−':'＋';
-      if (!group.open && activeStory && group.contains(activeStory)) setActiveStory(null);
+      if (!group.open) {
+        for (const card of group.querySelectorAll('.story-sheet')) {
+          manuallyClosed.delete(card);
+          if (card.classList.contains('is-reading')) updateStory(card, false);
+        }
+      }
       updateExpandButton();
       scheduleStoryFollow();
     });
@@ -269,15 +275,18 @@
   function revealHash(){
     let id;
     try {id=decodeURIComponent(location.hash.slice(1));} catch {return;}
-    const target=document.getElementById(id);
+    const previousId = {'family-dinner':'beijing-november', 'our-city':'meet-dad', 'hangzhou-again':'august-hangzhou'};
+    const target=document.getElementById(id) || document.getElementById(previousId[id]);
     if (!target) return;
     const month=target.closest('.month-stories');
     if (!month) return;
     month.open=true;
     const card=target.closest('.story-sheet');
-    if (card) setActiveStory(card, null, true);
+    if (card) {
+      manuallyClosed.delete(card);
+      updateStory(card, true);
+    }
     target.scrollIntoView({behavior:'instant',block:'start'});
-    readingPosition=manualClosePosition=window.scrollY;
   }
   window.addEventListener('scroll', scheduleStoryFollow, {passive:true});
   window.addEventListener('resize', scheduleStoryFollow);
